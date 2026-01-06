@@ -192,4 +192,7 @@
   <data name="GS1_Error_101" xml:space="preserve">
     <value>De waarde van AI {0} bevat een erkende Global Company Prefix (GCP).</value>
   </data>
+  <data name="GS1_Warning_018" xml:space="preserve">
+    <value>Onverwacht FNC1-teken.</value>
+  </data>
 </root>

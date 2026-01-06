@@ -172,7 +172,7 @@
     <value>Níor aimsíodh caidreamh sonraí éigeantach idir AI {0} agus {1}.</value>
   </data>
   <data name="GS1_Warning_017" xml:space="preserve">
-    <value>Ní aitheantas cód cineáil pacáistithe UN/ECE ná GS1 é an luach{0}. </value>
+    <value>Ní aitheantas cód cineáil pacáistithe UN/ECE ná GS1 é an luach{0}.</value>
   </data>
   <data name="GS1_Error_003" xml:space="preserve">
     <value>Aitheantóir feidhmchláir neamhbhailí {0}. Caithfidh AIanna a bheith idir dhá agus ceithre dhigit ar fhad.</value>
@@ -191,5 +191,8 @@
   </data>
   <data name="GS1_Error_101" xml:space="preserve">
     <value>Níl réimír chuideachta dhomhanda (GCP) aitheanta sa luach AI {0}.</value>
+  </data>
+  <data name="GS1_Warning_018" xml:space="preserve">
+    <value>Carachtar FNC1 gan choinne.</value>
   </data>
 </root>

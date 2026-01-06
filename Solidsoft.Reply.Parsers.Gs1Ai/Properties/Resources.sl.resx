@@ -192,4 +192,7 @@
   <data name="GS1_Error_101" xml:space="preserve">
     <value>Vrednost AI {0} ne vsebuje prepoznane globalne predpone podjetja (GCP).</value>
   </data>
+  <data name="GS1_Warning_018" xml:space="preserve">
+    <value>Nepričakovan znak FNC1.</value>
+  </data>
 </root>

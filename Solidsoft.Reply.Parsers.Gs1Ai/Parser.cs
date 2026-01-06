@@ -31,6 +31,7 @@ using Solidsoft.Reply.Parsers.Gs1Ai.Relationships;
 
 using System;
 using System.Collections.Generic;
+using System.Buffers;
 
 #if NET7_0_OR_GREATER
 /// <summary>
@@ -455,6 +456,7 @@ public static class Parser {
         Dictionary<string, IResolvedEntity>? pendingShared = null,
         int index = 0,
         IList<string>? gcps = null) {
+#pragma warning restore CS1573 // Parameter has no matching param tag in the XML comment (but other parameters do)
         int position = currentPosition;
 
         // Buffer callbacks when relationship tests are requested
@@ -500,6 +502,13 @@ public static class Parser {
                                 ResolvedAiList.Add(element.Identifier, element.Value, position);
                             }
 
+#if NET6_0_OR_GREATER
+                            normalisedCharacters = normalisedCharacters[1..];
+#else
+                            normalisedCharacters = normalisedCharacters.Slice(1);
+#endif
+                            position++;
+
                             if (pendingByAi is null) {
                                 processResolvedElementDelegate(in element);
                                 continue;
@@ -534,6 +543,13 @@ public static class Parser {
                             if (relationshipTest == DataRelationshipTests.All || relationshipTest == DataRelationshipTests.InvalidPairs) {
                                 ResolvedAiList.Add(element.Identifier, element.Value, position);
                             }
+
+#if NET6_0_OR_GREATER
+                            normalisedCharacters = normalisedCharacters[1..];
+#else
+                            normalisedCharacters = normalisedCharacters.Slice(1);
+#endif
+                            position += numberOfChars + 1;
 
                             RecordResolvedElement(element);
                             continue;
@@ -595,7 +611,7 @@ public static class Parser {
 
                     position += numberOfChars;
                     if (normalisedCharacters.Length > 0 && normalisedCharacters[0] == Convert.ToChar(29)) {
-#if NET7_0_OR_GREATER
+#if NET6_0_OR_GREATER
                         normalisedCharacters = normalisedCharacters[1..];
 #else
                         normalisedCharacters = normalisedCharacters.Slice(1);
@@ -957,42 +973,56 @@ public static class Parser {
                     var element = (ResolvedApplicationIdentifier)kvp.Value;
 #if NET7_0_OR_GREATER
                     if (processResolvedElementDelegate is not null) {
-                       // Materialize readonly spans into writable stackalloc spans
+                       // Materialize readonly spans into writable buffers using a safe strategy to avoid large stack allocations
                         var idLen = element.Identifier.Length;
                         var valLen = element.Value.Length;
                         var dtLen = element.DataTitle.Length;
                         var descLen = element.Description.Length;
 
-                        var idSpan = idLen <= 128
-                            ? stackalloc char[idLen]
-                            : new char[idLen];
-                        var valSpan = valLen <= ResolvedApplicationIdentifierRef.ValueMaxLength ? stackalloc char[valLen] : new char[valLen];
-                        var dtSpan = dtLen <= ResolvedApplicationIdentifierRef.DataTitleMaxLength ? stackalloc char[dtLen] : new char[dtLen];
-                        var descSpan = descLen <= ResolvedApplicationIdentifierRef.DescriptionMaxLength ? stackalloc char[descLen] : new char[descLen];
+                        // The threshold and use of ArrayPool-backed Span<char>s is a safety feature (defensive coding).
+                        // In reality, the largest value at the time of writing is 90 characters and the largest
+                        // description is 137 characters, so there is no practical risk of large allocations here.
+                        // stackalloc is safe to use in this context, despite the CA2014 warning.
+                        const int StackallocThreshold = 256;
+                        char[]? idArray = null, valArray = null, dtArray = null, descArray = null;
+#pragma warning disable CA2014 // Do not use stackalloc in loops
+                        Span<char> idSpan = idLen <= StackallocThreshold ? stackalloc char[idLen] : (idArray = ArrayPool<char>.Shared.Rent(idLen));
+                        Span<char> valSpan = valLen <= StackallocThreshold ? stackalloc char[valLen] : (valArray = ArrayPool<char>.Shared.Rent(valLen));
+                        Span<char> dtSpan = dtLen <= StackallocThreshold ? stackalloc char[dtLen] : (dtArray = ArrayPool<char>.Shared.Rent(dtLen));
+                        Span<char> descSpan = descLen <= StackallocThreshold ? stackalloc char[descLen] : (descArray = ArrayPool<char>.Shared.Rent(descLen));
+#pragma warning restore CA2014 // Do not use stackalloc in loops
 
-                        element.Identifier.AsSpan().CopyTo(idSpan);
-                        element.Value.AsSpan().CopyTo(valSpan);
-                        element.DataTitle.AsSpan().CopyTo(dtSpan);
-                        element.Description.AsSpan().CopyTo(descSpan);
+                        try {
+                            element.Identifier.AsSpan().CopyTo(idSpan);
+                            element.Value.AsSpan().CopyTo(valSpan);
+                            element.DataTitle.AsSpan().CopyTo(dtSpan);
+                            element.Description.AsSpan().CopyTo(descSpan);
 
-                        var resolvedAiRef =
-                            new ResolvedApplicationIdentifierRef(
-                            element.Entity,
-                            idSpan,
-                            element.InverseExponent,
-                            element.Sequence,
-                            valSpan,
-                            element.IsFixedWidth,
-                            dtSpan,
-                            descSpan,
-                            element.CharacterPosition,
-                            element.Index);
+                            var resolvedAiRef =
+                                new ResolvedApplicationIdentifierRef(
+                                element.Entity,
+                                idSpan,
+                                element.InverseExponent,
+                                element.Sequence,
+                                valSpan,
+                                element.IsFixedWidth,
+                                dtSpan,
+                                descSpan,
+                                element.CharacterPosition,
+                                element.Index);
 
-                        foreach (var ex in element.Exceptions) {
-                            resolvedAiRef.AddException(ex);
+                            foreach (var ex in element.Exceptions) {
+                                resolvedAiRef.AddException(ex);
+                            }
+
+                            processResolvedElementDelegate(resolvedAiRef);
                         }
-
-                        processResolvedElementDelegate(resolvedAiRef);
+                        finally {
+                            if (idArray is not null) ArrayPool<char>.Shared.Return(idArray, clearArray: true);
+                            if (valArray is not null) ArrayPool<char>.Shared.Return(valArray, clearArray: true);
+                            if (dtArray is not null) ArrayPool<char>.Shared.Return(dtArray, clearArray: true);
+                            if (descArray is not null) ArrayPool<char>.Shared.Return(descArray, clearArray: true);
+                        }
                     }
                     else {
                         processResolvedElement?.Invoke(element);

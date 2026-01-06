@@ -192,4 +192,7 @@
   <data name="GS1_Error_101" xml:space="preserve">
     <value>Стойността на AI {0} не съдържа разпознат глобален фирмен префикс (GCP).</value>
   </data>
+  <data name="GS1_Warning_018" xml:space="preserve">
+    <value>Неочакван знак FNC1.</value>
+  </data>
 </root>

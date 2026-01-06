@@ -126,9 +126,6 @@
   <data name="GS1_Error_007" xml:space="preserve">
     <value>Ingen elementværdi angivet for AI {0}.</value>
   </data>
-  <data name="GS1_Error_004" xml:space="preserve">
-    <value>Elementet afsluttes forkert med en FNC1.</value>
-  </data>
   <data name="GS1_Error_005" xml:space="preserve">
     <value>Et element med en foruddefineret længde indeholder ikke et tilstrækkeligt antal tegn.</value>
   </data>
@@ -191,5 +188,11 @@
   </data>
   <data name="GS1_Error_101" xml:space="preserve">
     <value>Værdien af AI {0} indeholder et anerkendt Global Company Prefix (GCP).</value>
+  </data>
+  <data name="GS1_Error_004" xml:space="preserve">
+    <value>Elementet afsluttes forkert med en FNC1.</value>
+  </data>
+  <data name="GS1_Warning_018" xml:space="preserve">
+    <value>Uventet FNC1-tegn.</value>
   </data>
 </root>

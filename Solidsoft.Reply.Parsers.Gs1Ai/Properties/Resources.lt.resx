@@ -192,4 +192,7 @@
   <data name="GS1_Error_101" xml:space="preserve">
     <value>AI {0} reikšmėje nėra atpažinto pasaulinio įmonės prefikso (GCP).</value>
   </data>
+  <data name="GS1_Warning_018" xml:space="preserve">
+    <value>Netikėtas FNC1 simbolis.</value>
+  </data>
 </root>

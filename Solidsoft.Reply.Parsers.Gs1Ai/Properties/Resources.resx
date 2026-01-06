@@ -208,9 +208,14 @@
   </data>
   <data name="GS1_Error_202" xml:space="preserve">
     <value>AI {0} appears more than once with different values.</value>
+    <comment>Error</comment>
   </data>
   <data name="GS1_Error_101" xml:space="preserve">
     <value>The value of AI {0} does contains an recognised Global Company Prefix (GCP).</value>
     <comment>Error</comment>
+  </data>
+  <data name="GS1_Warning_018" xml:space="preserve">
+    <value>Unexpected FNC1 character.</value>
+    <comment>Warning</comment>
   </data>
 </root>

@@ -23,6 +23,7 @@ namespace Solidsoft.Reply.Parsers.Gs1Ai;
 
 using Solidsoft.Reply.Parsers.Gs1Ai.Relationships;
 
+#pragma warning disable CS1587 // XML comment is not placed on a valid language element
 /// <summary>
 /// Represents the semantics for GS1 Application Identifiers, including GTIN, expiry date, and amount payable semantics.
 /// </summary>
@@ -31,6 +32,7 @@ using Solidsoft.Reply.Parsers.Gs1Ai.Relationships;
 /// <param name="ExpiryDateSemantics">The semantics for the expiry date.</param>
 /// <param name="AmountPayableSemantics">The semantics for the amount payable.</param>
 public record struct Semantics(
+#pragma warning restore CS1587 // XML comment is not placed on a valid language element
 #pragma warning disable SA1313 // Parameter names should begin with lower-case letter
     GtinSemantics GtinSemantics = GtinSemantics.General,
     ExpiryDateSemantics ExpiryDateSemantics = ExpiryDateSemantics.TradeItem,

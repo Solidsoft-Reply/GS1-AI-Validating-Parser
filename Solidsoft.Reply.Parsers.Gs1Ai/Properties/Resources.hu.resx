@@ -184,12 +184,15 @@
     <value>pontosan az alábbiak közül egyet</value>
   </data>
   <data name="GS1_Error_203_or" xml:space="preserve">
-    <value>legalább az egyik a következők közül:</value>
+    <value>legalább az egyik a következők közül</value>
   </data>
   <data name="GS1_Error_202" xml:space="preserve">
     <value>Az AI {0} többször is megjelenik eltérő értékekkel.</value>
   </data>
   <data name="GS1_Error_101" xml:space="preserve">
     <value>Az AI {0} értéke nem tartalmaz elismert globális vállalati előtagot (GCP).</value>
+  </data>
+  <data name="GS1_Warning_018" xml:space="preserve">
+    <value>Váratlan FNC1 karakter.</value>
   </data>
 </root>

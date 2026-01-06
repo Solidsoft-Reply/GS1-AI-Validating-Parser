@@ -50,6 +50,7 @@ internal class AlphanumericKeyWithCheckCharacterPairDescriptor(
         Regex pattern,
         bool isFixedWidth)
     : ElementDescriptors(dataTitle, description, pattern, isFixedWidth) {
+#pragma warning disable CS1587  // Missing XML comment for publicly visible type or member
     /// <summary>
     ///     Validate data against the descriptor.
     /// </summary>
@@ -60,6 +61,7 @@ internal class AlphanumericKeyWithCheckCharacterPairDescriptor(
     // ReSharper disable once InheritdocConsiderUsage
 #if NET7_0_OR_GREATER
     public override bool IsValid(ResolvedApplicationIdentifierRef resolvedElement, out IList<ParserException>? validationErrors) {
+#pragma warning restore CS1587 // Missing XML comment for publicly visible type or member
         var result = base.IsValid(resolvedElement, out validationErrors);
         var value = resolvedElement.Value;
 

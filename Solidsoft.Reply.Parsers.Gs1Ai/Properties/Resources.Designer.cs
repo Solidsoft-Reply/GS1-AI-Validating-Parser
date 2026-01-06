@@ -284,5 +284,14 @@ namespace Solidsoft.Reply.Parsers.Gs1Ai.Properties {
                 return ResourceManager.GetString("GS1_Warning_017", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unexpected FNC1 character..
+        /// </summary>
+        internal static string GS1_Warning_018 {
+            get {
+                return ResourceManager.GetString("GS1_Warning_018", resourceCulture);
+            }
+        }
     }
 }

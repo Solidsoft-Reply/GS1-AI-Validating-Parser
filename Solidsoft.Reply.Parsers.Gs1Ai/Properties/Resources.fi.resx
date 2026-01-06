@@ -192,4 +192,7 @@
   <data name="GS1_Error_101" xml:space="preserve">
     <value>AI {0} -arvo ei sisällä tunnistettua Global Company Prefixiä (GCP).</value>
   </data>
+  <data name="GS1_Warning_018" xml:space="preserve">
+    <value>Odottamaton FNC1-merkki.</value>
+  </data>
 </root>

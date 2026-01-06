@@ -291,7 +291,7 @@ public record ResolvedApplicationIdentifier : IResolvedEntity {
     public string Value { get; }
 
     /// <summary>
-    ///     Gets the index of the element string sequence. This is always 0 unless using ParseMulti().
+    ///     Gets the index of the element string sequence. This is always 0 unless parsing a lit of strings.
     /// </summary>
     public int Index { get; }
 

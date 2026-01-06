@@ -192,4 +192,7 @@
   <data name="GS1_Error_101" xml:space="preserve">
     <value>Vrijednost AI {0} ne sadrži prepoznati Global Company Prefix (GCP).</value>
   </data>
+  <data name="GS1_Warning_018" xml:space="preserve">
+    <value>Neočekivani znak FNC1.</value>
+  </data>
 </root>

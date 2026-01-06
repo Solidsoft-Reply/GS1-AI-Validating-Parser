@@ -3406,7 +3406,7 @@ internal static class ElementResolver {
     ///     The position of the application identifier for the current field.
     /// </param>
     /// <param name="index">
-    ///     The index of the element string sequence. This is set when using ParseMulti().
+    ///     The index of the element string sequence. This is set when using Parse() with a list of strings.
     /// </param>
     /// <param name="includeDescriptors">
     ///     Indicates whether the descriptors should be included in the resolved identifier.
@@ -3418,7 +3418,7 @@ internal static class ElementResolver {
         this string data,
         string firstTwoDigits,
         int currentPosition,
-        int index,
+        int index = 0,
         bool includeDescriptors = true) =>
             Resolve(data.AsSpan(), firstTwoDigits.AsSpan(), currentPosition, index, includeDescriptors);
 
@@ -3435,7 +3435,7 @@ internal static class ElementResolver {
     ///     The position of the application identifier for the current field.
     /// </param>
     /// <param name="index">
-    ///     The index of the element string sequence. This is set when using ParseMulti().
+    ///     The index of the element string sequence. This is set when using Parse() with a list of strings.
     /// </param>
     /// <param name="includeDescriptors">
     ///     Indicates whether the descriptors should be included in the resolved identifier.
@@ -3447,7 +3447,7 @@ internal static class ElementResolver {
         this ReadOnlySpan<char> data,
         ReadOnlySpan<char> firstTwoDigits,
         int currentPosition,
-        int index,
+        int index = 0,
         bool includeDescriptors = true) {
         if (data.IsEmpty || data.IsWhiteSpace()) {
             throw new ArgumentException(Resources.GS1_Error_001, nameof(data));
@@ -3805,7 +3805,11 @@ internal static class ElementResolver {
         // longer, so in this case we trim the extracted value to fit.
         var extractdValueLength = extractedValue.Length;
         if (extractdValueLength > value.Length) {
+#if NET6_0_OR_GREATER
+            extractedValue[..value.Length].TrimEnd('\0').CopyTo(value);
+#else
             extractedValue.Slice(0, value.Length).TrimEnd('\0').CopyTo(value);
+#endif
         }
         else {
             extractedValue.TrimEnd('\0').CopyTo(value);

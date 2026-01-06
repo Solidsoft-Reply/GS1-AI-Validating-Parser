@@ -33,23 +33,25 @@
 
 		5) Fixed an issue with enumeration of exceptions when calling ParseEx().
 		
-		6) Improved error handling to provide a more consistent approach to classifying errors as fatal or non-fatal.
+		6) Fixed an memory leak issue when calling ParseEx().
+		
+		7) Improved error handling to provide a more consistent approach to classifying errors as fatal or non-fatal.
 
-		7) Rationalised error and warning numbers. This is a potentially breaking change if existing code relies on specific error number values.
+		8) Rationalised error and warning numbers. This is a potentially breaking change if existing code relies on specific error number values.
 
-		8) Consistent reporting of positions and offsets in resolved elements and exceptions.
+		9) Consistent reporting of positions and offsets in resolved elements and exceptions.
 
-		9) Consistent use of the term 'element' instead of 'entity' to align better with GS1 terminology. NB., this is a breaking change.
+		10) Consistent use of the term 'element' instead of 'entity' to align better with GS1 terminology. NB., this is a breaking change.
 
-		10) Supplied missing translations for all official EU and EFTA languages.
+		11) Supplied missing translations for all official EU and EFTA languages.
 
-		11) Added support for parsing mulitple element string sequences in a single call to Parse().
+		12) Added support for parsing mulitple element string sequences in a single call to Parse().
 
-		12) Implemented data relationship rules for certain AIs as per GS1 General Specifications.
+		13) Implemented data relationship rules for certain AIs as per GS1 General Specifications.
 
-		13) Added support for parsing data elements represented is GS1 Human-Readable Information (HRI) format.
+		14) Added support for parsing data elements represented is GS1 Human-Readable Information (HRI) format.
 
-		14) Provided improved and expanded documentation for parser.
+		15) Provided improved and expanded documentation for the parser. See the project site on GitHub.
 
 	</PackageReleaseNotes>
     <Description>

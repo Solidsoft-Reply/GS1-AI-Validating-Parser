@@ -192,4 +192,7 @@
   <data name="GS1_Error_101" xml:space="preserve">
     <value>Hodnota AI {0} neobsahuje rozpoznaný globální prefix společnosti (GCP).</value>
   </data>
+  <data name="GS1_Warning_018" xml:space="preserve">
+    <value>Neočekávaný znak FNC1.</value>
+  </data>
 </root>

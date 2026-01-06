@@ -2,7 +2,7 @@
 
 using Xunit;
 
-namespace Solidsoft.Reply.Parsers.Gs1Ai.Tests;
+namespace Solidsoft.Reply.Parsers.Gs1Ai.Tests.Net7;
 
 #if NET7_0_OR_GREATER
 
@@ -42,7 +42,7 @@ public class AdditionalTests {
     public void Parse_Gs1StringWithValidGCPCheck() {
         //_results.Clear();
         Span<char> sampleGs1Data = ['0', '1', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '1', '2', '8', '1', '7', '2', '0', '0', '1', '0', '1', '1', '0', 'A', 'B', 'C', '1', '2', '3', Convert.ToChar(29), '2', '1', '4', '1', '0', '9', '0', '6', '7', '2', '1', '8', '8', '7', '0', '8', '3', '6'];
-        List<string> gcps = new() { "509257", "1234567", "95200000" };
+        List<string> gcps = ["509257", "1234567", "95200000"];
 
         Parser.Parse(sampleGs1Data, ResolvedEntityDelegateNoErrors, gcps: gcps);
     }
@@ -51,7 +51,7 @@ public class AdditionalTests {
     public void Parse_Gs1StringWithInvalidGCPCheck() {
         //_results.Clear();
         Span<char> sampleGs1Data = ['0', '1', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '1', '2', '8', '1', '7', '2', '0', '0', '1', '0', '1', '1', '0', 'A', 'B', 'C', '1', '2', '3', Convert.ToChar(29), '2', '1', '4', '1', '0', '9', '0', '6', '7', '2', '1', '8', '8', '7', '0', '8', '3', '6'];
-        List<string> gcps = new() { "509257", "76543210", "95200000" };
+        List<string> gcps = ["509257", "76543210", "95200000"];
         Parser.Parse(sampleGs1Data, ResolvedEntityDelegateWith2101For01Error, gcps: gcps);
     }
 
@@ -59,7 +59,7 @@ public class AdditionalTests {
     public void ParseEx_Gs1StringWithValidGCPCheck() {
         //_results.Clear();
         Span<char> sampleGs1Data = ['0', '1', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '1', '2', '8', '1', '7', '2', '0', '0', '1', '0', '1', '1', '0', 'A', 'B', 'C', '1', '2', '3', Convert.ToChar(29), '2', '1', '4', '1', '0', '9', '0', '6', '7', '2', '1', '8', '8', '7', '0', '8', '3', '6'];
-        List<string> gcps = new() { "509257", "1234567", "95200000" };
+        List<string> gcps = ["509257", "1234567", "95200000"];
         Parser.ParseEx(sampleGs1Data, _resolvedEntityDelegateNoErrorsRef, gcps: gcps);
     }
 
@@ -67,7 +67,7 @@ public class AdditionalTests {
     public void ParseEx_Gs1StringWithInvalidGCPCheck() {
         //_results.Clear();
         Span<char> sampleGs1Data = ['0', '1', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '1', '2', '8', '1', '7', '2', '0', '0', '1', '0', '1', '1', '0', 'A', 'B', 'C', '1', '2', '3', Convert.ToChar(29), '2', '1', '4', '1', '0', '9', '0', '6', '7', '2', '1', '8', '8', '7', '0', '8', '3', '6'];
-        List<string> gcps = new() { "509257", "76543210", "95200000" };
+        List<string> gcps = ["509257", "76543210", "95200000"];
         Parser.ParseEx(sampleGs1Data, _resolvedEntityDelegateWith2101For01ErrorRef, gcps: gcps);
     }
 

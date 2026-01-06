@@ -599,6 +599,7 @@ internal
     private static readonly Regex TogoIbanRegex = new (@"^TG\d{2}[A-Z]{2}\d{22}$", RegexOptions.None);
 #endif
 
+#pragma warning disable CS1587 // XML comment is not placed on a valid language element
     /// <summary>
     ///     Validate data against the descriptor.
     /// </summary>
@@ -608,6 +609,7 @@ internal
     // ReSharper disable once CommentTypo
     // ReSharper disable once InheritdocConsiderUsage
 #if NET7_0_OR_GREATER
+#pragma warning restore CS1587 // XML comment is not placed on a valid language element
     public override bool IsValid(ResolvedApplicationIdentifierRef resolvedElement, out IList<ParserException>? validationErrors) {
         var result = base.IsValid(resolvedElement, out validationErrors);
         var value = resolvedElement.Value;
@@ -1012,7 +1014,11 @@ internal
         return false;
 
         bool ValidateCheckDigits() {
+#if NET6_0_OR_GREATER
+            var normalisedValue = string.Concat(value.AsSpan(4), value.AsSpan(0, 4));
+#else
             var normalisedValue = value.Substring(4) + value.Substring(0, 4);
+#endif
 
             var builder = new StringBuilder();
 

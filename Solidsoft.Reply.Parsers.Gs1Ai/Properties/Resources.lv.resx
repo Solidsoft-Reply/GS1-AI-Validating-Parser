@@ -192,4 +192,7 @@
   <data name="GS1_Error_101" xml:space="preserve">
     <value>AI {0} vērtība nesatur atpazītu globālo uzņēmuma prefiksu (GCP).</value>
   </data>
+  <data name="GS1_Warning_018" xml:space="preserve">
+    <value>Negaidīta FNC1 rakstzīme.</value>
+  </data>
 </root>

@@ -25,7 +25,7 @@ public sealed class Gs1AiParserStepDefinitions {
     }
 
     [Given("the input for barcode (.*) is (.*)")]
-    public void GivenTheInputForBarcodeIs(int barcodeNumber, string input) {
+    public void GivenTheInputForBarcodeIs(int _, string input) {
         _barcodes.Add(input.Replace("[GS]", "\u001d"));
         _gtinSemantics = GtinSemantics.General;
         _expiryDateSemantics = ExpiryDateSemantics.TradeItem;

@@ -172,7 +172,7 @@
     <value>Relazzjoni tad-dejta obbligatorja ma nstabitx bejn l-AI {0} u {1}.</value>
   </data>
   <data name="GS1_Warning_017" xml:space="preserve">
-    <value>Il-valur{0} mhuwiex kodiċi rikonoxxut tat-tip ta’ pakkett UN/ECE jew GS1</value>
+    <value>Il-valur{0} mhuwiex kodiċi rikonoxxut tat-tip ta’ pakkett UN/ECE jew GS1.</value>
   </data>
   <data name="GS1_Error_003" xml:space="preserve">
     <value>Identifikatur tal-applikazzjoni {0} mhux validu. L-AIs iridu jkunu twal bejn żewġ u erba’ ċifri.</value>
@@ -191,5 +191,8 @@
   </data>
   <data name="GS1_Error_101" xml:space="preserve">
     <value>Il-valur tal-AI {0} ma fihx Prefiss Globali tal-Kumpanija (GCP) rikonoxxut.</value>
+  </data>
+  <data name="GS1_Warning_018" xml:space="preserve">
+    <value>Karattru FNC1 mhux mistenni.</value>
   </data>
 </root>

@@ -192,4 +192,7 @@
   <data name="GS1_Error_101" xml:space="preserve">
     <value>Der Wert von AI {0} enthält keinen anerkannten Global Company Prefix (GCP).</value>
   </data>
+  <data name="GS1_Warning_018" xml:space="preserve">
+    <value>Unerwartetes FNC1-Zeichen.</value>
+  </data>
 </root>

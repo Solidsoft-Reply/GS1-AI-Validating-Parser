@@ -192,4 +192,7 @@
   <data name="GS1_Error_101" xml:space="preserve">
     <value>El valor de AI {0} contiene un Prefijo Global de Empresa (GCP) reconocido.</value>
   </data>
+  <data name="GS1_Warning_018" xml:space="preserve">
+    <value>Carácter FNC1 inesperado.</value>
+  </data>
 </root>
