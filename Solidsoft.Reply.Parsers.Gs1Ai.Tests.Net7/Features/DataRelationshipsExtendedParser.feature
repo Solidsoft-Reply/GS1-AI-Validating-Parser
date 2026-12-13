@@ -1,4 +1,4 @@
-﻿Feature: DataRelationshipsExtendedParser
+Feature: DataRelationshipsExtendedParser
 
 A short summary of the feature
 
@@ -79,9 +79,8 @@ Scenario Outline: Validate data relationships between multiple data elements
     | 00950600098427565020029950600013437910ABC123[GS]1731123131000000103710                                                                              | 01.VariableMeasure |
     ##| 009506000984275650200299506000134379019950600013437910ABC123[GS]17311231800110000010010010[GS]3710 | 01.VariableMeasure |  ## Logical error in standard - cannot have 01, 02 and 8001 together, but must have this combination.
     
-    # 01 with N1 = 9 or 03
+    # 01 with N1 = 9
     | 019950600013437910ABC123[GS]1731123124223                                                                                                           | 01.Custom          |
-    | 030950600013437624223[GS]8006950609175198640310                                                                                                     |                    |
 
     # 02
     |                                                                                                            0095060009842756502002350609175198623710 |                    |
@@ -89,9 +88,9 @@ Scenario Outline: Validate data relationships between multiple data elements
     # 10
     | 010950600013437610ABC123[GS]17311231                                                                                                                |                    |
     | 00950600098427565020020950600013437610ABC123[GS]173112313710                                                                                        |                    |
+    | 030950600013437610ABC123                                                                                                                            |                    |
     | 10ABC123[GS]8006095060001343760310                                                                                                                  |                    |
     | 0095060009842756502010ABC123[GS]8026095060001343760310[GS]3710                                                                                      |                    |
-    | 030950600013437610ABC123                                                                                                                            |                    |
 
     # 11, 13, 15, 16, 17
     | 010950600013437610ABC123[GS]11251221                                                                                                                |                    |
@@ -104,6 +103,11 @@ Scenario Outline: Validate data relationships between multiple data elements
     | 00950600098427565020020950600013437610ABC123[GS]152601033710                                                                                        |                    |
     | 00950600098427565020020950600013437610ABC123[GS]162611023710                                                                                        |                    |
     | 00950600098427565020020950600013437610ABC123[GS]172601033710                                                                                        |                    |
+    | 030950600013437610ABC123[GS]11251221                                                                                                                |                    |
+    | 030950600013437610ABC123[GS]13251221                                                                                                                |                    |
+    | 030950600013437610ABC123[GS]15260103                                                                                                                |                    |
+    | 030950600013437610ABC123[GS]16261102                                                                                                                |                    |
+    | 030950600013437610ABC123[GS]17260103                                                                                                                |                    |
     | 10ABC123[GS]112512218006095060001343760310                                                                                                          |                    |
     | 10ABC123[GS]132512218006095060001343760310                                                                                                          |                    |
     | 10ABC123[GS]152601038006095060001343760310                                                                                                          |                    |
@@ -124,6 +128,7 @@ Scenario Outline: Validate data relationships between multiple data elements
     # 20
     |                                                                                                                        0109506000134376200317311231 |                    |
     |                                                                                                0095060009842756502002095060001343762003173112313710 |                    |
+    |                                                                                                                        0309506000134376200317311231 |                    |
     |                                                                                                                          20038006095060001343760310 |                    |
     | 0095060009842756502020038026095060001343760310[GS]3710                                                                                              |                    |
 
@@ -141,12 +146,14 @@ Scenario Outline: Validate data relationships between multiple data elements
     # 240
     | 010950600013437624049950A304162[GS]17311231                                                                                                         |                    |
     | 00950600098427565020020950600013437624049950A304162[GS]173112313710                                                                                 |                    |
+    | 030950600013437624049950A304162[GS]17311231                                                                                                         |                    |
     | 24049950A304162[GS]8006095060001343760310                                                                                                           |                    |
     | 0095060009842756502024049950A304162[GS]8026095060001343760310[GS]3710                                                                               |                    |
 
     # 241
     | 010950600013437624149950A304162[GS]17311231                                                                                                         |                    |
     | 00950600098427565020020950600013437624149950A304162[GS]173112313710                                                                                 |                    |
+    | 030950600013437624149950A304162[GS]17311231                                                                                                         |                    |
     | 24149950A304162[GS]8006095060001343760310                                                                                                           |                    |
     | 0095060009842756502024149950A304162[GS]8026095060001343760310[GS]3710                                                                               |                    |
 
@@ -158,13 +165,16 @@ Scenario Outline: Validate data relationships between multiple data elements
 
     # 243
     | 01095060001343762431ABC36610835978537                                                                                                               |                    |
+    | 03095060001343762431ABC36610835978537                                                                                                               |                    |
 
     # 250
     | 010950600013437610ABC123[GS]1731123125049950304162[GS]218801005795367                                                                               |                    |
+    | 030950600013437610ABC123[GS]1731123125049950304162[GS]218801005795367                                                                               |                    |
     | 10ABC123[GS]8006095060001343760310[GS]25049950304162[GS]218801005795367                                                                             |                    |
 
     # 251
     | 010950600013437610ABC123[GS]1731123125149950304162                                                                                                  |                    |
+    | 030950600013437610ABC123[GS]1731123125149950304162                                                                                                  |                    |
     | 10ABC123[GS]8006095060001343760310[GS]25149950304162                                                                                                |                    |
 
     # 254
@@ -247,28 +257,34 @@ Scenario Outline: Validate data relationships between multiple data elements
     # 422
     | 0109506000134376422826[GS]17311231                                                                                                                  |                    |
     | 009506000984275650200209506000134376422826[GS]173112313710                                                                                          |                    |
+    | 0309506000134376422826[GS]17311231                                                                                                                  |                    |
     | 422826[GS]8006095060001343760310                                                                                                                    |                    |
     | 00950600098427565020422826[GS]8026095060001343760310[GS]3710                                                                                        |                    |
 
     # 423
     | 010950600013437610ABC123[GS]17311231423826250276                                                                                                    |                    |
     | 00950600098427565020020950600013437610ABC123[GS]173112313710[GS]423826250276                                                                        |                    |
+    | 030950600013437610ABC123[GS]17311231423826250276                                                                                                    |                    |
 
     # 424
     | 010950600013437610ABC123[GS]17311231424826                                                                                                          |                    |
     | 00950600098427565020020950600013437610ABC123[GS]173112313710[GS]424826                                                                              |                    |
+    | 030950600013437610ABC123[GS]17311231424826                                                                                                          |                    |
 
     # 425
     | 010950600013437610ABC123[GS]17311231425826250276                                                                                                    |                    |
     | 00950600098427565020020950600013437610ABC123[GS]173112313710[GS]425826250276                                                                        |                    |
+    | 030950600013437610ABC123[GS]17311231425826250276                                                                                                    |                    |
 
     # 426
     | 010950600013437610ABC123[GS]17311231426826                                                                                                          |                    |
     | 009506000984275650200209506000134376173112313710[GS]426826                                                                                          |                    |
+    | 030950600013437610ABC123[GS]17311231426826                                                                                                          |                    |
 
     # 427
     | 010950600013437610ABC123[GS]17311231422826[GS]427826                                                                                                |                    |
     | 009506000984275650200209506000134376173112313710[GS]422826[GS]427826                                                                                |                    |
+    | 030950600013437610ABC123[GS]17311231422826[GS]427826                                                                                                |                    |
 
     # 430N
     | 009506000984275650204300ACME+LIMITED                                                                                                                |                    |
@@ -334,9 +350,11 @@ Scenario Outline: Validate data relationships between multiple data elements
     # 7003
     | 010950600013437610ABC123[GS]1731123170032603311200                                                                                                  |                    |
     | 009506000984275650200209506000134376173112313710[GS]70032603311200                                                                                  |                    |
+    | 030950600013437610ABC123[GS]1731123170032603311200                                                                                                  |                    |
 
     # 7004
     | 010950600013437610ABC123[GS]1731123170043107                                                                                                        |                    |
+    | 030950600013437610ABC123[GS]1731123170043107                                                                                                        |                    |
 
     # 7005
     | 010950600013437610ABC123[GS]17311231700527.8.e.2                                                                                                    |                    |
@@ -361,10 +379,12 @@ Scenario Outline: Validate data relationships between multiple data elements
     # 7010
     | 010950600013437610ABC123[GS]17311231701001                                                                                                          |                    |
     | 009506000984275650200209506000134376173112313710[GS]701001                                                                                          |                    |
+    | 030950600013437610ABC123[GS]17311231701001                                                                                                          |                    |
 
     # 7011
     | 010950600013437610ABC123[GS]1731123170112603151200                                                                                                  |                    |
     | 009506000984275650200209506000134376173112313710[GS]70112603151200                                                                                  |                    |
+    | 030950600013437610ABC123[GS]1731123170112603151200                                                                                                  |                    |
 
     # 703(s)
     | 010950600013437610ABC123[GS]173112317030826AB123C456                                                                                                |                    |
@@ -400,14 +420,17 @@ Scenario Outline: Validate data relationships between multiple data elements
 
     # 7020
     | 01095060001343767020ABC123[GS]173112314169506000134376                                                                                              |                    |
+    | 03095060001343767020ABC123[GS]173112314169506000134376                                                                                              |                    |
     | 7020ABC123[GS]8006095060001343760310[GS]4169506000134376                                                                                            |                    |
     
     # 7021
     | 010950600013437610ABC123[GS]173112317021APPROVED2512                                                                                                |                    |
+    | 030950600013437610ABC123[GS]173112317021APPROVED2512                                                                                                |                    |
     | 10ABC123[GS]8006095060001343760310[GS]7021APPROVED2512                                                                                              |                    |
 
     # 7022
     | 010950600013437610ABC123[GS]173112317021APPROVED2512[GS]70224.178                                                                                   |                    |
+    | 030950600013437610ABC123[GS]173112317021APPROVED2512[GS]70224.178                                                                                   |                    |
     | 10ABC123[GS]8006095060001343760310[GS]7021APPROVED2512[GS]70224.178                                                                                 |                    |
 
     # 7041
@@ -480,16 +503,19 @@ Scenario Outline: Validate data relationships between multiple data elements
     # 8008
     | 010950600013437610ABC123[GS]173112318008251228115214                                                                                                |                    |
     | 009506000984275650200209506000134376173112313710[GS]8008251228115214                                                                                |                    |
+    | 030950600013437610ABC123[GS]173112318008251228115214                                                                                                |                    |
 
     # 8009
     | 00950600098427565020010950600013437610ABC123[GS]17311231800901/TEMP/MAX=008C/DUR=120H/ALGO=TTI1                                                     |                    |
     | 010950600013437610ABC123[GS]17311231800901/TEMP/MAX=008C/DUR=120H/ALGO=TTI1                                                                         |                    |
+    | 030950600013437610ABC123[GS]17311231800901/TEMP/MAX=008C/DUR=120H/ALGO=TTI1                                                                         |                    |
 
     # 8011
     | 8010950600048AG56320100B#12[GS]80115883078132                                                                                                       |                    |
     
     # 8012
     | 010950600013437610ABC123[GS]17311231801215.0.4701.1001                                                                                              |                    |
+    | 030950600013437610ABC123[GS]17311231801215.0.4701.1001                                                                                              |                    |
     | 10ABC123[GS]8006095060001343760310[GS]801215.0.4701.1001                                                                                            |                    |
 
     # 8014
@@ -507,6 +533,7 @@ Scenario Outline: Validate data relationships between multiple data elements
     
     # 8030
     | 01095060001343762123560917519861[GS]8030SgmLUBtmxgI-jeh6y_E-wv7B_KpvzV89rrRoAYU1_vZmZZVgNpZYzoimidtx15-GKrMpIqMoGBilYABllltNkVZpppppsA              |                    |
+    | 03095060001343762123560917519861[GS]8030SgmLUBtmxgI-jeh6y_E-wv7B_KpvzV89rrRoAYU1_vZmZZVgNpZYzoimidtx15-GKrMpIqMoGBilYABllltNkVZpppppsA              |                    |
     | 8006095060001343760310[GS]2123560917519861[GS]8030SgmLUBtmxgI-jeh6y_E-wv7B_KpvzV89rrRoAYU1_vZmZZVgNpZYzoimidtx15-GKrMpIqMoGBilYABllltNkVZpppppsA    |                    |
     | 8010950600048AG56320100B#12[GS]80115883078132[GS]8030SgmLUBtmxgI-jeh6y_E-wv7B_KpvzV89rrRoAYU1_vZmZZVgNpZYzoimidtx15-GKrMpIqMoGBilYABllltNkVZpppppsA |                    |
     | 80030506091751000434B1UL09036[GS]8030SgmLUBtmxgI-jeh6y_E-wv7B_KpvzV89rrRoAYU1_vZmZZVgNpZYzoimidtx15-GKrMpIqMoGBilYABllltNkVZpppppsA                 |                    |
@@ -540,7 +567,7 @@ Scenario Outline: Detect missing mandatory data relationships
     |   01 | 019950600013437910ABC123[GS]17311231                                                                                              | 01.VariableMeasure |
     |   02 | 00950600098427565020029950600013437910ABC123[GS]173112313710                                                                      | 01.VariableMeasure |
 
-    # 01 with N1 = 9 or 03
+    # 01 with N1 = 9
     |   01 | 019950600013437910ABC123[GS]17311231                                                                                              | 01.Custom          |
 
     # 02
@@ -597,6 +624,7 @@ Scenario Outline: Detect missing mandatory data relationships
     # 250
     |  250 |                                                                                                                    25049950304162 |                    |
     |  250 |                                                                                                    010950600013437625049950304162 |                    |
+    |  250 |                                                                                                    030950600013437625049950304162 |                    |
     |  250 | 8006095060001343760310[GS]25049950304162                                                                                          |                    |
     |  250 | 25049950304162[GS]218801005795367                                                                                                 |                    |
 
@@ -676,6 +704,7 @@ Scenario Outline: Detect missing mandatory data relationships
     # 427
     |  427 | 422826[GS]427826                                                                                                                  |                    |
     |  427 | 010950600013437610ABC123[GS]17311231427826                                                                                        |                    |
+    |  427 | 030950600013437610ABC123[GS]17311231427826                                                                                        |                    |
     |  427 | 009506000984275650200209506000134376173112313710[GS]427826                                                                        |                    |
 
     # 430N
@@ -746,6 +775,7 @@ Scenario Outline: Detect missing mandatory data relationships
     # 7004
     | 7004 |                                                                                                                          70043107 |                    |
     | 7004 |                                                                                                          010950600013437670043107 |                    |
+    | 7004 |                                                                                                          030950600013437670043107 |                    |
     | 7004 | 10ABC123[GS]1731123170043107                                                                                                      |                    |
 
     # 7005
@@ -794,6 +824,7 @@ Scenario Outline: Detect missing mandatory data relationships
     # 7020
     | 7020 | 7020ABC123                                                                                                                        |                    |
     | 7020 | 01095060001343767020ABC123                                                                                                        |                    |
+    | 7020 | 03095060001343767020ABC123                                                                                                        |                    |
     | 7020 | 8006095060001343760310[GS]7020ABC123                                                                                              |                    |
     | 7020 | 7020ABC123[GS]4169506000134376                                                                                                    |                    |
 
@@ -803,6 +834,7 @@ Scenario Outline: Detect missing mandatory data relationships
     # 7022
     | 7022 |                                                                                                                         70224.178 |                    |
     | 7022 |                                                                                                         010950600013437670224.178 |                    |
+    | 7022 |                                                                                                         030950600013437670224.178 |                    |
     | 7022 | 8006095060001343760310[GS]70224.178                                                                                               |                    |
     | 7022 | 70224.178[GS]7021APPROVED2512                                                                                                     |                    |
 
@@ -889,6 +921,7 @@ Scenario Outline: Detect missing mandatory data relationships
     # 8030
     | 8030 | 8030SgmLUBtmxgI-jeh6y_E-wv7B_KpvzV89rrRoAYU1_vZmZZVgNpZYzoimidtx15-GKrMpIqMoGBilYABllltNkVZpppppsA                                |                    |
     | 8030 | 01095060001343768030SgmLUBtmxgI-jeh6y_E-wv7B_KpvzV89rrRoAYU1_vZmZZVgNpZYzoimidtx15-GKrMpIqMoGBilYABllltNkVZpppppsA                |                    |
+    | 8030 | 03095060001343768030SgmLUBtmxgI-jeh6y_E-wv7B_KpvzV89rrRoAYU1_vZmZZVgNpZYzoimidtx15-GKrMpIqMoGBilYABllltNkVZpppppsA                |                    |
     | 8030 | 2123560917519861[GS]8030SgmLUBtmxgI-jeh6y_E-wv7B_KpvzV89rrRoAYU1_vZmZZVgNpZYzoimidtx15-GKrMpIqMoGBilYABllltNkVZpppppsA            |                    |
     | 8030 | 8006095060001343760310[GS]8030SgmLUBtmxgI-jeh6y_E-wv7B_KpvzV89rrRoAYU1_vZmZZVgNpZYzoimidtx15-GKrMpIqMoGBilYABllltNkVZpppppsA      |                    |
     | 8030 | 8010950600048AG56320100B#12[GS]8030SgmLUBtmxgI-jeh6y_E-wv7B_KpvzV89rrRoAYU1_vZmZZVgNpZYzoimidtx15-GKrMpIqMoGBilYABllltNkVZpppppsA |                    |

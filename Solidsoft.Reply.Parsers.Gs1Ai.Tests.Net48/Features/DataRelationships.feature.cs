@@ -95,12 +95,15 @@ namespace Solidsoft.Reply.Parsers.Gs1Ai.Tests.Net48.Features
         [Xunit.SkippableTheoryAttribute(DisplayName="Detect invalid data relationships")]
         [Xunit.TraitAttribute("FeatureTitle", "DataRelationships")]
         [Xunit.TraitAttribute("Description", "Detect invalid data relationships")]
+        [Xunit.InlineDataAttribute("01", "01", "0109506000134376013506091751986210ABC123[GS]17311231", new string[0])]
         [Xunit.InlineDataAttribute("01", "02", "0109506000134376023506091751986210ABC123[GS]17311231", new string[0])]
         [Xunit.InlineDataAttribute("01", "03", "0109506000134376033506091751986210ABC123[GS]17311231", new string[0])]
         [Xunit.InlineDataAttribute("01", "37", "010950600013437637144[GS]10ABC123[GS]17311231", new string[0])]
         [Xunit.InlineDataAttribute("03", "37", "030950600013437637144[GS]10ABC123[GS]173112311", new string[0])]
         [Xunit.InlineDataAttribute("01", "255", "01095060001343762555060917519861[GS]10ABC123[GS]17311231", new string[0])]
         [Xunit.InlineDataAttribute("03", "02", "0309506000134376023506091751986210ABC123[GS]17311231", new string[0])]
+        [Xunit.InlineDataAttribute("03", "03", "0309506000134376033506091751986210ABC123[GS]17311231", new string[0])]
+        [Xunit.InlineDataAttribute("03", "235", "2351ABC36610835978537[GS]030950600013437610ABC123[GS]17311231", new string[0])]
         [Xunit.InlineDataAttribute("21", "235", "2351ABC36610835978537[GS]010950600013437610ABC123[GS]173112312123560917519861", new string[0])]
         [Xunit.InlineDataAttribute("420", "421", "010950600013437610ABC123[GS]420SW23TP[GS]421826SW23TP", new string[0])]
         [Xunit.InlineDataAttribute("421", "4307", "010950600013437610ABC123[GS]421826SW23TP[GS]4307GB", new string[0])]
@@ -119,6 +122,7 @@ namespace Solidsoft.Reply.Parsers.Gs1Ai.Tests.Net48.Features
         [Xunit.InlineDataAttribute("3953", "3930", "01095060001343763953123456[GS]3930826123[GS]30144", new string[0])]
         [Xunit.InlineDataAttribute("4330", "4331", "009506000984275650204330000250-[GS]4331001917-", new string[0])]
         [Xunit.InlineDataAttribute("4332", "4333", "009506000984275650204332000250-[GS]4333001917-", new string[0])]
+        [Xunit.InlineDataAttribute("7240", "03", "7240ISRCTN12345678[GS]0309506000134376", new string[0])]
         [Xunit.InlineDataAttribute("7250", "7251", "725019630304[GS]7251196303040104[GS]8018950600098427565020", new string[0])]
         [Xunit.InlineDataAttribute("7256", "7253", "7256JOHN+SMITH+JR[GS]7253SMITH[GS]8018950600098427565020", new string[0])]
         [Xunit.InlineDataAttribute("7256", "7254", "7256JOHN+SMITH+JR[GS]7254JOHN[GS]8018950600098427565020", new string[0])]
@@ -129,9 +133,11 @@ namespace Solidsoft.Reply.Parsers.Gs1Ai.Tests.Net48.Features
         [Xunit.InlineDataAttribute("7259", "7255", "7259SMITH+BABY+BOY[GS]7255JR[GS]8018950600098427565020", new string[0])]
         [Xunit.InlineDataAttribute("7259", "7256", "7259SMITH+BABY+BOY[GS]7256JOHN+SMITH+JR[GS]8018950600098427565020", new string[0])]
         [Xunit.InlineDataAttribute("8006", "01", "01095060001343768006095060001343760310", new string[0])]
+        [Xunit.InlineDataAttribute("8006", "03", "03095060001343768006095060001343760310", new string[0])]
         [Xunit.InlineDataAttribute("8006", "37", "800609506000134[GS]3760310[GS]3710", new string[0])]
         [Xunit.InlineDataAttribute("8018", "8017", "8017950600098427565020[GS]8018950600098427565020", new string[0])]
         [Xunit.InlineDataAttribute("8026", "02", "0095060009842756502002350609175198623710[GS]8026095060001343760310", new string[0])]
+        [Xunit.InlineDataAttribute("8026", "03", "0095060009842756502003095060001343763710[GS]8026095060001343760310", new string[0])]
         [Xunit.InlineDataAttribute("8026", "8006", "009506000984275650208006095060001343760310[GS]3710[GS]8026095060001343760310", new string[0])]
         public async System.Threading.Tasks.Task DetectInvalidDataRelationships(string ai1, string ai2, string input, string[] exampleTags)
         {
@@ -179,7 +185,7 @@ this.ScenarioInitialize(scenarioInfo);
             argumentsOfScenario.Add("ai2", ai2);
             argumentsOfScenario.Add("input", input);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Detect invalid duplicate AI data relationships", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 52
+#line 58
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -189,16 +195,16 @@ this.ScenarioInitialize(scenarioInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 53
+#line 59
  await testRunner.GivenAsync(string.Format("the input is {0}", input), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 54
+#line 60
  await testRunner.WhenAsync("the input to submitted to the parser and data relationship tests are required", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 55
+#line 61
  await testRunner.ThenAsync(string.Format("we should detect AI {0}", ai1), ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
-#line 56
+#line 62
  await testRunner.AndAsync("the errors should include a fatal 2202 error", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
             }
@@ -217,7 +223,7 @@ this.ScenarioInitialize(scenarioInfo);
             argumentsOfScenario.Add("barcode2", barcode2);
             argumentsOfScenario.Add("barcode3", barcode3);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Detect invalid duplicate AI data relationships across multiple barcodes", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 62
+#line 68
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -227,19 +233,19 @@ this.ScenarioInitialize(scenarioInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 63
+#line 69
     await testRunner.GivenAsync(string.Format("the input for barcode 1 is {0}", barcode1), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 64
+#line 70
     await testRunner.AndAsync(string.Format("the input for barcode 2 is {0}", barcode2), ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 65
+#line 71
     await testRunner.AndAsync(string.Format("the input for barcode 3 is {0}", barcode3), ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 66
+#line 72
     await testRunner.WhenAsync("the barcodes are submitted to the parser", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 67
+#line 73
  await testRunner.ThenAsync("there should be invalid duplicate AI pairs", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
@@ -257,13 +263,12 @@ this.ScenarioInitialize(scenarioInfo);
         [Xunit.InlineDataAttribute("00950600098427565020029950600013437910ABC123[GS]173112313010[GS]3710", "01.VariableMeasure", new string[0])]
         [Xunit.InlineDataAttribute("00950600098427565020029950600013437910ABC123[GS]1731123131000000103710", "01.VariableMeasure", new string[0])]
         [Xunit.InlineDataAttribute("019950600013437910ABC123[GS]1731123124223", "01.Custom", new string[0])]
-        [Xunit.InlineDataAttribute("030950600013437624223[GS]8006950609175198640310", "", new string[0])]
         [Xunit.InlineDataAttribute("0095060009842756502002350609175198623710", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]17311231", "", new string[0])]
+        [Xunit.InlineDataAttribute("030950600013437610ABC123", "", new string[0])]
         [Xunit.InlineDataAttribute("00950600098427565020020950600013437610ABC123[GS]173112313710", "", new string[0])]
         [Xunit.InlineDataAttribute("10ABC123[GS]8006095060001343760310", "", new string[0])]
         [Xunit.InlineDataAttribute("0095060009842756502010ABC123[GS]8026095060001343760310[GS]3710", "", new string[0])]
-        [Xunit.InlineDataAttribute("030950600013437610ABC123", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]11251221", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]13251221", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]15260103", "", new string[0])]
@@ -274,6 +279,11 @@ this.ScenarioInitialize(scenarioInfo);
         [Xunit.InlineDataAttribute("00950600098427565020020950600013437610ABC123[GS]152601033710", "", new string[0])]
         [Xunit.InlineDataAttribute("00950600098427565020020950600013437610ABC123[GS]162611023710", "", new string[0])]
         [Xunit.InlineDataAttribute("00950600098427565020020950600013437610ABC123[GS]172601033710", "", new string[0])]
+        [Xunit.InlineDataAttribute("030950600013437610ABC123[GS]11251221", "", new string[0])]
+        [Xunit.InlineDataAttribute("030950600013437610ABC123[GS]13251221", "", new string[0])]
+        [Xunit.InlineDataAttribute("030950600013437610ABC123[GS]15260103", "", new string[0])]
+        [Xunit.InlineDataAttribute("030950600013437610ABC123[GS]16261102", "", new string[0])]
+        [Xunit.InlineDataAttribute("030950600013437610ABC123[GS]17260103", "", new string[0])]
         [Xunit.InlineDataAttribute("10ABC123[GS]112512218006095060001343760310", "", new string[0])]
         [Xunit.InlineDataAttribute("10ABC123[GS]132512218006095060001343760310", "", new string[0])]
         [Xunit.InlineDataAttribute("10ABC123[GS]152601038006095060001343760310", "", new string[0])]
@@ -288,6 +298,7 @@ this.ScenarioInitialize(scenarioInfo);
         [Xunit.InlineDataAttribute("172601032555060917519861", "17.Coupon", new string[0])]
         [Xunit.InlineDataAttribute("0109506000134376200317311231", "", new string[0])]
         [Xunit.InlineDataAttribute("0095060009842756502002095060001343762003173112313710", "", new string[0])]
+        [Xunit.InlineDataAttribute("0309506000134376200317311231", "", new string[0])]
         [Xunit.InlineDataAttribute("20038006095060001343760310", "", new string[0])]
         [Xunit.InlineDataAttribute("0095060009842756502020038026095060001343760310[GS]3710", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]173112312149950304162", "", new string[0])]
@@ -297,10 +308,12 @@ this.ScenarioInitialize(scenarioInfo);
         [Xunit.InlineDataAttribute("01095060001343762352351ABC36610835978537", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437624049950A304162[GS]17311231", "", new string[0])]
         [Xunit.InlineDataAttribute("00950600098427565020020950600013437624049950A304162[GS]173112313710", "", new string[0])]
+        [Xunit.InlineDataAttribute("030950600013437624049950A304162[GS]17311231", "", new string[0])]
         [Xunit.InlineDataAttribute("24049950A304162[GS]8006095060001343760310", "", new string[0])]
         [Xunit.InlineDataAttribute("0095060009842756502024049950A304162[GS]8026095060001343760310[GS]3710", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437624149950A304162[GS]17311231", "", new string[0])]
         [Xunit.InlineDataAttribute("00950600098427565020020950600013437624149950A304162[GS]173112313710", "", new string[0])]
+        [Xunit.InlineDataAttribute("030950600013437624149950A304162[GS]17311231", "", new string[0])]
         [Xunit.InlineDataAttribute("24149950A304162[GS]8006095060001343760310", "", new string[0])]
         [Xunit.InlineDataAttribute("0095060009842756502024149950A304162[GS]8026095060001343760310[GS]3710", "", new string[0])]
         [Xunit.InlineDataAttribute("019950600013437924223[GS]17311231", "", new string[0])]
@@ -308,9 +321,12 @@ this.ScenarioInitialize(scenarioInfo);
         [Xunit.InlineDataAttribute("24223[GS]8006995060001343790310", "", new string[0])]
         [Xunit.InlineDataAttribute("0095060009842756502024223[GS]8026995060001343790310[GS]3710", "", new string[0])]
         [Xunit.InlineDataAttribute("01095060001343762431ABC36610835978537", "", new string[0])]
+        [Xunit.InlineDataAttribute("03095060001343762431ABC36610835978537", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]1731123125049950304162[GS]218801005795367", "", new string[0])]
+        [Xunit.InlineDataAttribute("030950600013437610ABC123[GS]1731123125049950304162[GS]218801005795367", "", new string[0])]
         [Xunit.InlineDataAttribute("10ABC123[GS]8006095060001343760310[GS]25049950304162[GS]218801005795367", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]1731123125149950304162", "", new string[0])]
+        [Xunit.InlineDataAttribute("030950600013437610ABC123[GS]1731123125149950304162", "", new string[0])]
         [Xunit.InlineDataAttribute("10ABC123[GS]8006095060001343760310[GS]25149950304162", "", new string[0])]
         [Xunit.InlineDataAttribute("254JJ429[GS]4149506000134376", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]1731123130100", "", new string[0])]
@@ -361,18 +377,24 @@ this.ScenarioInitialize(scenarioInfo);
         [Xunit.InlineDataAttribute("8020R470364122BJ5[GS]4159506000134376", "", new string[0])]
         [Xunit.InlineDataAttribute("0109506000134376422826[GS]17311231", "", new string[0])]
         [Xunit.InlineDataAttribute("009506000984275650200209506000134376422826[GS]173112313710", "", new string[0])]
+        [Xunit.InlineDataAttribute("0309506000134376422826[GS]17311231", "", new string[0])]
         [Xunit.InlineDataAttribute("422826[GS]8006095060001343760310", "", new string[0])]
         [Xunit.InlineDataAttribute("00950600098427565020422826[GS]8026095060001343760310[GS]3710", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]17311231423826250276", "", new string[0])]
         [Xunit.InlineDataAttribute("00950600098427565020020950600013437610ABC123[GS]173112313710[GS]423826250276", "", new string[0])]
+        [Xunit.InlineDataAttribute("030950600013437610ABC123[GS]17311231423826250276", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]17311231424826", "", new string[0])]
         [Xunit.InlineDataAttribute("00950600098427565020020950600013437610ABC123[GS]173112313710[GS]424826", "", new string[0])]
+        [Xunit.InlineDataAttribute("030950600013437610ABC123[GS]17311231424826", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]17311231425826250276", "", new string[0])]
         [Xunit.InlineDataAttribute("00950600098427565020020950600013437610ABC123[GS]173112313710[GS]425826250276", "", new string[0])]
+        [Xunit.InlineDataAttribute("030950600013437610ABC123[GS]17311231425826250276", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]17311231426826", "", new string[0])]
         [Xunit.InlineDataAttribute("009506000984275650200209506000134376173112313710[GS]426826", "", new string[0])]
+        [Xunit.InlineDataAttribute("030950600013437610ABC123[GS]17311231426826", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]17311231422826[GS]427826", "", new string[0])]
         [Xunit.InlineDataAttribute("009506000984275650200209506000134376173112313710[GS]422826[GS]427826", "", new string[0])]
+        [Xunit.InlineDataAttribute("030950600013437610ABC123[GS]17311231422826[GS]427826", "", new string[0])]
         [Xunit.InlineDataAttribute("009506000984275650204300ACME+LIMITED", "", new string[0])]
         [Xunit.InlineDataAttribute("009506000984275650204301JOHN+SMITH", "", new string[0])]
         [Xunit.InlineDataAttribute("009506000984275650204302UNIT+5", "", new string[0])]
@@ -412,7 +434,9 @@ this.ScenarioInitialize(scenarioInfo);
         [Xunit.InlineDataAttribute("009506000984275650200209506000134376173112313710[GS]700210164300153201040050", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]1731123170032603311200", "", new string[0])]
         [Xunit.InlineDataAttribute("009506000984275650200209506000134376173112313710[GS]70032603311200", "", new string[0])]
+        [Xunit.InlineDataAttribute("030950600013437610ABC123[GS]1731123170032603311200", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]1731123170043107", "", new string[0])]
+        [Xunit.InlineDataAttribute("030950600013437610ABC123[GS]1731123170043107", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]17311231700527.8.e.2", "", new string[0])]
         [Xunit.InlineDataAttribute("009506000984275650200209506000134376173112313710[GS]700527.8.e.2", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]173112317006251227", "", new string[0])]
@@ -425,8 +449,10 @@ this.ScenarioInitialize(scenarioInfo);
         [Xunit.InlineDataAttribute("009506000984275650200209506000134376173112313710[GS]700909.31", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]17311231701001", "", new string[0])]
         [Xunit.InlineDataAttribute("009506000984275650200209506000134376173112313710[GS]701001", "", new string[0])]
+        [Xunit.InlineDataAttribute("030950600013437610ABC123[GS]17311231701001", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]1731123170112603151200", "", new string[0])]
         [Xunit.InlineDataAttribute("009506000984275650200209506000134376173112313710[GS]70112603151200", "", new string[0])]
+        [Xunit.InlineDataAttribute("030950600013437610ABC123[GS]1731123170112603151200", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]173112317030826AB123C456", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]173112317031826AB123C456", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]173112317032826AB123C456", "", new string[0])]
@@ -456,10 +482,13 @@ this.ScenarioInitialize(scenarioInfo);
         [Xunit.InlineDataAttribute("0109506000134376716365820310", "", new string[0])]
         [Xunit.InlineDataAttribute("0109506000134376717M-ES-20-00283", "", new string[0])]
         [Xunit.InlineDataAttribute("01095060001343767020ABC123[GS]173112314169506000134376", "", new string[0])]
+        [Xunit.InlineDataAttribute("03095060001343767020ABC123[GS]173112314169506000134376", "", new string[0])]
         [Xunit.InlineDataAttribute("7020ABC123[GS]8006095060001343760310[GS]4169506000134376", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]173112317021APPROVED2512", "", new string[0])]
+        [Xunit.InlineDataAttribute("030950600013437610ABC123[GS]173112317021APPROVED2512", "", new string[0])]
         [Xunit.InlineDataAttribute("10ABC123[GS]8006095060001343760310[GS]7021APPROVED2512", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]173112317021APPROVED2512[GS]70224.178", "", new string[0])]
+        [Xunit.InlineDataAttribute("030950600013437610ABC123[GS]173112317021APPROVED2512[GS]70224.178", "", new string[0])]
         [Xunit.InlineDataAttribute("10ABC123[GS]8006095060001343760310[GS]7021APPROVED2512[GS]70224.178", "", new string[0])]
         [Xunit.InlineDataAttribute("0095060009842756502070414A", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]173112317230EMAB123C456", "", new string[0])]
@@ -508,11 +537,14 @@ this.ScenarioInitialize(scenarioInfo);
         [Xunit.InlineDataAttribute("8020000B231297726310000[GS]8007GB29NWBK60161331926819[GS]4159506000134376", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]173112318008251228115214", "", new string[0])]
         [Xunit.InlineDataAttribute("009506000984275650200209506000134376173112313710[GS]8008251228115214", "", new string[0])]
+        [Xunit.InlineDataAttribute("030950600013437610ABC123[GS]173112318008251228115214", "", new string[0])]
         [Xunit.InlineDataAttribute("00950600098427565020010950600013437610ABC123[GS]17311231800901/TEMP/MAX=008C/DUR=" +
             "120H/ALGO=TTI1", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]17311231800901/TEMP/MAX=008C/DUR=120H/ALGO=TTI1", "", new string[0])]
+        [Xunit.InlineDataAttribute("030950600013437610ABC123[GS]17311231800901/TEMP/MAX=008C/DUR=120H/ALGO=TTI1", "", new string[0])]
         [Xunit.InlineDataAttribute("8010950600048AG56320100B#12[GS]80115883078132", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437610ABC123[GS]17311231801215.0.4701.1001", "", new string[0])]
+        [Xunit.InlineDataAttribute("030950600013437610ABC123[GS]17311231801215.0.4701.1001", "", new string[0])]
         [Xunit.InlineDataAttribute("10ABC123[GS]8006095060001343760310[GS]801215.0.4701.1001", "", new string[0])]
         [Xunit.InlineDataAttribute("010950600013437680141987654Ad4X4bL5ttr2310c2K", "", new string[0])]
         [Xunit.InlineDataAttribute("8017950600098427565020[GS]80190030562094", "", new string[0])]
@@ -520,6 +552,8 @@ this.ScenarioInitialize(scenarioInfo);
         [Xunit.InlineDataAttribute("41595060001343768020R470364122BJ5", "", new string[0])]
         [Xunit.InlineDataAttribute("009506000984275650208026095060001343760310[GS]37144", "", new string[0])]
         [Xunit.InlineDataAttribute("01095060001343762123560917519861[GS]8030SgmLUBtmxgI-jeh6y_E-wv7B_KpvzV89rrRoAYU1_" +
+            "vZmZZVgNpZYzoimidtx15-GKrMpIqMoGBilYABllltNkVZpppppsA", "", new string[0])]
+        [Xunit.InlineDataAttribute("03095060001343762123560917519861[GS]8030SgmLUBtmxgI-jeh6y_E-wv7B_KpvzV89rrRoAYU1_" +
             "vZmZZVgNpZYzoimidtx15-GKrMpIqMoGBilYABllltNkVZpppppsA", "", new string[0])]
         [Xunit.InlineDataAttribute("8006095060001343760310[GS]2123560917519861[GS]8030SgmLUBtmxgI-jeh6y_E-wv7B_KpvzV8" +
             "9rrRoAYU1_vZmZZVgNpZYzoimidtx15-GKrMpIqMoGBilYABllltNkVZpppppsA", "", new string[0])]
@@ -548,7 +582,7 @@ this.ScenarioInitialize(scenarioInfo);
             argumentsOfScenario.Add("input", input);
             argumentsOfScenario.Add("semantics", semantics);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Validate data relationships between multiple data elements", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 73
+#line 79
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -558,16 +592,16 @@ this.ScenarioInitialize(scenarioInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 74
+#line 80
  await testRunner.GivenAsync(string.Format("the input is {0}", input), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 75
+#line 81
     await testRunner.AndAsync(string.Format("the semantics are {0}", semantics), ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 76
+#line 82
  await testRunner.WhenAsync("the input to submitted to the parser and data relationship tests are required", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 77
+#line 83
  await testRunner.ThenAsync("there should be no errors", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
@@ -608,6 +642,7 @@ this.ScenarioInitialize(scenarioInfo);
         [Xunit.InlineDataAttribute("243", "2431ABC36610835978537", "", new string[0])]
         [Xunit.InlineDataAttribute("250", "25049950304162", "", new string[0])]
         [Xunit.InlineDataAttribute("250", "010950600013437625049950304162", "", new string[0])]
+        [Xunit.InlineDataAttribute("250", "030950600013437625049950304162", "", new string[0])]
         [Xunit.InlineDataAttribute("250", "8006095060001343760310[GS]25049950304162", "", new string[0])]
         [Xunit.InlineDataAttribute("250", "25049950304162[GS]218801005795367", "", new string[0])]
         [Xunit.InlineDataAttribute("251", "25149950304162", "", new string[0])]
@@ -643,6 +678,7 @@ this.ScenarioInitialize(scenarioInfo);
         [Xunit.InlineDataAttribute("426", "426826", "", new string[0])]
         [Xunit.InlineDataAttribute("427", "422826[GS]427826", "", new string[0])]
         [Xunit.InlineDataAttribute("427", "010950600013437610ABC123[GS]17311231427826", "", new string[0])]
+        [Xunit.InlineDataAttribute("427", "030950600013437610ABC123[GS]17311231427826", "", new string[0])]
         [Xunit.InlineDataAttribute("427", "009506000984275650200209506000134376173112313710[GS]427826", "", new string[0])]
         [Xunit.InlineDataAttribute("4300", "4300ACME+LIMITED", "", new string[0])]
         [Xunit.InlineDataAttribute("4301", "4301JOHN+SMITH", "", new string[0])]
@@ -684,6 +720,7 @@ this.ScenarioInitialize(scenarioInfo);
         [Xunit.InlineDataAttribute("7003", "70032603311200", "", new string[0])]
         [Xunit.InlineDataAttribute("7004", "70043107", "", new string[0])]
         [Xunit.InlineDataAttribute("7004", "010950600013437670043107", "", new string[0])]
+        [Xunit.InlineDataAttribute("7004", "030950600013437670043107", "", new string[0])]
         [Xunit.InlineDataAttribute("7004", "10ABC123[GS]1731123170043107", "", new string[0])]
         [Xunit.InlineDataAttribute("7005", "700527.8.e.2", "", new string[0])]
         [Xunit.InlineDataAttribute("7006", "7006251227", "", new string[0])]
@@ -712,11 +749,13 @@ this.ScenarioInitialize(scenarioInfo);
         [Xunit.InlineDataAttribute("717", "717M-ES-20-00283", "", new string[0])]
         [Xunit.InlineDataAttribute("7020", "7020ABC123", "", new string[0])]
         [Xunit.InlineDataAttribute("7020", "01095060001343767020ABC123", "", new string[0])]
+        [Xunit.InlineDataAttribute("7020", "03095060001343767020ABC123", "", new string[0])]
         [Xunit.InlineDataAttribute("7020", "8006095060001343760310[GS]7020ABC123", "", new string[0])]
         [Xunit.InlineDataAttribute("7020", "7020ABC123[GS]4169506000134376", "", new string[0])]
         [Xunit.InlineDataAttribute("7021", "7021APPROVED2512", "", new string[0])]
         [Xunit.InlineDataAttribute("7022", "70224.178", "", new string[0])]
         [Xunit.InlineDataAttribute("7022", "010950600013437670224.178", "", new string[0])]
+        [Xunit.InlineDataAttribute("7022", "030950600013437670224.178", "", new string[0])]
         [Xunit.InlineDataAttribute("7022", "8006095060001343760310[GS]70224.178", "", new string[0])]
         [Xunit.InlineDataAttribute("7022", "70224.178[GS]7021APPROVED2512", "", new string[0])]
         [Xunit.InlineDataAttribute("7041", "70414A", "", new string[0])]
@@ -764,6 +803,8 @@ this.ScenarioInitialize(scenarioInfo);
             "ABllltNkVZpppppsA", "", new string[0])]
         [Xunit.InlineDataAttribute("8030", "01095060001343768030SgmLUBtmxgI-jeh6y_E-wv7B_KpvzV89rrRoAYU1_vZmZZVgNpZYzoimidtx1" +
             "5-GKrMpIqMoGBilYABllltNkVZpppppsA", "", new string[0])]
+        [Xunit.InlineDataAttribute("8030", "03095060001343768030SgmLUBtmxgI-jeh6y_E-wv7B_KpvzV89rrRoAYU1_vZmZZVgNpZYzoimidtx1" +
+            "5-GKrMpIqMoGBilYABllltNkVZpppppsA", "", new string[0])]
         [Xunit.InlineDataAttribute("8030", "2123560917519861[GS]8030SgmLUBtmxgI-jeh6y_E-wv7B_KpvzV89rrRoAYU1_vZmZZVgNpZYzoimi" +
             "dtx15-GKrMpIqMoGBilYABllltNkVZpppppsA", "", new string[0])]
         [Xunit.InlineDataAttribute("8030", "8006095060001343760310[GS]8030SgmLUBtmxgI-jeh6y_E-wv7B_KpvzV89rrRoAYU1_vZmZZVgNpZ" +
@@ -782,7 +823,7 @@ this.ScenarioInitialize(scenarioInfo);
             argumentsOfScenario.Add("input", input);
             argumentsOfScenario.Add("semantics", semantics);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Detect missing mandatory data relationships", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 538
+#line 571
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -792,19 +833,19 @@ this.ScenarioInitialize(scenarioInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 539
+#line 572
  await testRunner.GivenAsync(string.Format("the input is {0}", input), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 540
+#line 573
     await testRunner.AndAsync(string.Format("the semantics are {0}", semantics), ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 541
+#line 574
  await testRunner.WhenAsync("the input to submitted to the parser and data relationship tests are required", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 542
+#line 575
     await testRunner.ThenAsync(string.Format("we should detect AI {0}", ai), ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
-#line 543
+#line 576
     await testRunner.AndAsync("the errors should include a fatal 2203 error", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
             }

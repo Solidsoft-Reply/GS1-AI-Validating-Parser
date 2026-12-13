@@ -1,4 +1,4 @@
-﻿// --------------------------------------------------------------------------------------------------------------------
+// --------------------------------------------------------------------------------------------------------------------
 // <copyright file="Parser.cs" company="Solidsoft Reply Ltd">
 // Copyright (c) 2018-2025 Solidsoft Reply Ltd. All rights reserved.
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -32,6 +32,10 @@ using Solidsoft.Reply.Parsers.Gs1Ai.Relationships;
 using System;
 using System.Collections.Generic;
 using System.Buffers;
+using System.Globalization;
+#if NET8_0_OR_GREATER
+using System.Collections.Frozen;
+#endif
 
 #if NET7_0_OR_GREATER
 /// <summary>
@@ -90,11 +94,26 @@ public static class Parser {
     /// <remarks>This set includes AIs for which the GCP is determined directly from the data element, rather
     /// than by parsing additional context. The comparison is performed using ordinal string comparison to ensure case
     /// sensitivity.</remarks>
-    private static readonly HashSet<string> GcpDirectAis = new (StringComparer.Ordinal)
+    private static readonly
+#if NET8_0_OR_GREATER
+        FrozenSet<string>
+#else
+        HashSet<string>
+#endif
+        GcpDirectAis =
+#if NET8_0_OR_GREATER
+        new[]
+#else
+        new (StringComparer.Ordinal)
+#endif
     {
         "00", "253", "255", "401", "402", "410", "411", "412", "413", "414", "415", "416", "417",
         "7023", "8004", "8010", "8013", "8014", "8017", "8018",
-    };
+    }
+#if NET8_0_OR_GREATER
+        .ToFrozenSet(StringComparer.Ordinal)
+#endif
+    ;
 
     /// <summary>
     /// Contains the set of GS1 Global Company Prefixes (GCPs) that are associated with Application Identifiers (AIs)
@@ -102,10 +121,30 @@ public static class Parser {
     /// </summary>
     /// <remarks>This set is used to identify GCPs that require special handling due to their associated AIs
     /// starting with a digit. The comparison is case-sensitive and uses ordinal string comparison.</remarks>
-    private static readonly HashSet<string> GcpWithLeadingDigitAis = new (StringComparer.Ordinal)
+    private static readonly
+#if NET8_0_OR_GREATER
+        FrozenSet<string>
+#else
+        HashSet<string>
+#endif
+        GcpWithLeadingDigitAis =
+#if NET8_0_OR_GREATER
+        new[]
+#else
+        new (StringComparer.Ordinal)
+#endif
     {
         "01", "02", "03", "8006", "8026",
-    };
+    }
+#if NET8_0_OR_GREATER
+        .ToFrozenSet(StringComparer.Ordinal)
+#endif
+    ;
+
+#if NET8_0_OR_GREATER
+    private static readonly CompositeFormat Gs1Error101Format = CompositeFormat.Parse(Resources.GS1_Error_101);
+    private static readonly CompositeFormat Gs1Error202Format = CompositeFormat.Parse(Resources.GS1_Error_202);
+#endif
 
     /// <summary>
     ///     Parse the content of a GS1-encoded string.
@@ -390,19 +429,21 @@ public static class Parser {
         foreach (var (ai, ex) in mandated) AttachException(ai, ex);
 
         // General rule across all barcodes: same AI appearing more than once must have identical values
-        var differingAis = new HashSet<string>(StringComparer.Ordinal);
-        var seenValues = new Dictionary<string, string>(StringComparer.Ordinal);
+        HashSet<string>? differingAis = null;
+        Dictionary<string, string>? seenValues = null;
 
         foreach (var entry in ResolvedAiList.Current) {
+            seenValues ??= new Dictionary<string, string>(StringComparer.Ordinal);
             if (!seenValues.TryGetValue(entry.Identifier, out var firstVal)) {
                 seenValues[entry.Identifier] = entry.Value;
             } else if (!string.Equals(firstVal, entry.Value, StringComparison.Ordinal)) {
+                differingAis ??= new HashSet<string>(StringComparer.Ordinal);
                 differingAis.Add(entry.Identifier);
             }
         }
 
-        foreach (var ai in differingAis) {
-            var message = string.Format(System.Globalization.CultureInfo.CurrentCulture, Resources.GS1_Error_202, ai);
+        foreach (var ai in differingAis ?? []) {
+            var message = FormatGs1Error202(ai);
             var ex = new ParserException(string.Empty, 2202, message, true);
             AttachException(ai, ex);
         }
@@ -412,6 +453,22 @@ public static class Parser {
         }
 
         ResolvedAiList.Clear();
+    }
+
+    private static string FormatGs1Error101(string ai) {
+#if NET8_0_OR_GREATER
+        return string.Format(CultureInfo.CurrentCulture, Gs1Error101Format, ai);
+#else
+        return string.Format(CultureInfo.CurrentCulture, Resources.GS1_Error_101, ai);
+#endif
+    }
+
+    private static string FormatGs1Error202(string ai) {
+#if NET8_0_OR_GREATER
+        return string.Format(CultureInfo.CurrentCulture, Gs1Error202Format, ai);
+#else
+        return string.Format(CultureInfo.CurrentCulture, Resources.GS1_Error_202, ai);
+#endif
     }
 
 #pragma warning disable CS1587 // XML comment is not placed on a valid language element
@@ -463,9 +520,18 @@ public static class Parser {
         Dictionary<string, IResolvedEntity>? pendingByAi = accumulate ? pendingShared : (relationshipTest != DataRelationshipTests.None ? new Dictionary<string, IResolvedEntity>(StringComparer.Ordinal) : null);
 
         // Convert GS1 element format to FNC1 format.
+        const char Fnc1 = (char)29;
         var len = characters.Length;
-        var destination = len <= 512 ? stackalloc char[len] : new char[len];
+        char[]? rentedDestination = null;
+        Span<char> destination = len <= 512 ? stackalloc char[len] : (rentedDestination = ArrayPool<char>.Shared.Rent(len));
+        try {
         var normalisedCharacters = characters.NormaliseData(destination);
+        var performRelationshipTests = relationshipTest == DataRelationshipTests.All || relationshipTest == DataRelationshipTests.InvalidPairs;
+#if NET7_0_OR_GREATER
+        const int defaultEntity = -1;
+        const bool defaultIsFixedWidth = false;
+        var delegateProvided = processResolvedElementDelegate is not null;
+#endif
 
         while (normalisedCharacters.Length >= 2) {
             // Use custom lookup to avoid string allocation
@@ -479,16 +545,16 @@ public static class Parser {
                     var workingBuffer = normalisedCharacters.Slice(0, numberOfChars);
                     normalisedCharacters = normalisedCharacters.Slice(numberOfChars);
 #endif
-                    if (normalisedCharacters.Length > 0 && normalisedCharacters[0] == Convert.ToChar(29)) {
+                    if (normalisedCharacters.Length > 0 && normalisedCharacters[0] == Fnc1) {
 #if NET7_0_OR_GREATER
-                        if (processResolvedElementDelegate is not null) {
+                        if (delegateProvided) {
                             ResolvedApplicationIdentifierRef defaultElement = new (
-                                -1,
+                                defaultEntity,
                                 stackalloc char[4],
                                 null,
                                 null,
                                 stackalloc char[ResolvedApplicationIdentifierRef.ValueMaxLength],
-                                false,
+                                defaultIsFixedWidth,
                                 stackalloc char[ResolvedApplicationIdentifierRef.DataTitleMaxLength],
                                 stackalloc char[ResolvedApplicationIdentifierRef.DescriptionMaxLength],
                                 0,
@@ -498,7 +564,7 @@ public static class Parser {
                                 position,
                                 workingBuffer.ResolveEx(defaultElement, workingBuffer[..2], position));
                             ApplyGcpValidationForRef(element);
-                            if (relationshipTest == DataRelationshipTests.All || relationshipTest == DataRelationshipTests.InvalidPairs) {
+                            if (performRelationshipTests) {
                                 ResolvedAiList.Add(element.Identifier, element.Value, position);
                             }
 
@@ -510,11 +576,11 @@ public static class Parser {
                             position++;
 
                             if (pendingByAi is null) {
-                                processResolvedElementDelegate(in element);
+                                processResolvedElementDelegate!(in element);
                                 continue;
                             }
 
-                            pendingByAi[element.Identifier.ToString().TrimEnd('\0')] = new ResolvedApplicationIdentifier(
+                            pendingByAi[element.Identifier.TrimEnd('\0').ToString()] = new ResolvedApplicationIdentifier(
                                 element.Entity,
                                 element.Identifier,
                                 element.InverseExponent,
@@ -535,12 +601,12 @@ public static class Parser {
                                 new ParserException(string.Empty, 2004, Resources.GS1_Error_004, false, position + numberOfChars),
                                 position,
 #if NET6_0_OR_GREATER
-                                workingBuffer.ToString().Resolve(workingBuffer[..2].ToString(), position, index));
+                                workingBuffer.ToString().Resolve(workingBuffer[..2], position, index));
 #else
-                                workingBuffer.ToString().Resolve(workingBuffer.Slice(0, 2).ToString(), position, index));
+                                workingBuffer.ToString().Resolve(workingBuffer.Slice(0, 2), position, index));
 #endif
                             ApplyGcpValidation(element);
-                            if (relationshipTest == DataRelationshipTests.All || relationshipTest == DataRelationshipTests.InvalidPairs) {
+                            if (performRelationshipTests) {
                                 ResolvedAiList.Add(element.Identifier, element.Value, position);
                             }
 
@@ -557,30 +623,30 @@ public static class Parser {
                     }
 
 #if NET7_0_OR_GREATER
-                    if (processResolvedElementDelegate is not null) {
+                    if (delegateProvided) {
                         ResolvedApplicationIdentifierRef defaultElement = new (
-                            -1,
+                            defaultEntity,
                             stackalloc char[4],
                             null,
                             null,
                             stackalloc char[ResolvedApplicationIdentifierRef.ValueMaxLength],
-                            false,
+                            defaultIsFixedWidth,
                             stackalloc char[ResolvedApplicationIdentifierRef.DataTitleMaxLength],
                             stackalloc char[ResolvedApplicationIdentifierRef.DescriptionMaxLength],
                             0,
                             index);
                         var element = workingBuffer.ResolveEx(defaultElement, workingBuffer[..2], position);
                         ApplyGcpValidationForRef(element);
-                        if (relationshipTest == DataRelationshipTests.All || relationshipTest == DataRelationshipTests.InvalidPairs) {
+                        if (performRelationshipTests) {
                             ResolvedAiList.Add(element.Identifier, element.Value, position);
                         }
 
                         if (pendingByAi is null) {
-                            processResolvedElementDelegate(in element);
+                            processResolvedElementDelegate!(in element);
                             continue;
                         }
 
-                        pendingByAi[element.Identifier.ToString().TrimEnd('\0')] = new ResolvedApplicationIdentifier(
+                        pendingByAi[element.Identifier.TrimEnd('\0').ToString()] = new ResolvedApplicationIdentifier(
                             element.Entity,
                             element.Identifier,
                             element.InverseExponent,
@@ -597,12 +663,12 @@ public static class Parser {
                     {
                         var element =
 #if NET6_0_OR_GREATER
-                            workingBuffer.ToString().Resolve(workingBuffer[..2].ToString(), position, index);
+                            workingBuffer.ToString().Resolve(workingBuffer[..2], position, index);
 #else
-                            workingBuffer.ToString().Resolve(workingBuffer.Slice(0, 2).ToString(), position, index);
+                            workingBuffer.ToString().Resolve(workingBuffer.Slice(0, 2), position, index);
 #endif
                         ApplyGcpValidation(element);
-                        if (relationshipTest == DataRelationshipTests.All || relationshipTest == DataRelationshipTests.InvalidPairs) {
+                        if (performRelationshipTests) {
                             ResolvedAiList.Add(element.Identifier, element.Value, position);
                         }
 
@@ -610,7 +676,7 @@ public static class Parser {
                     }
 
                     position += numberOfChars;
-                    if (normalisedCharacters.Length > 0 && normalisedCharacters[0] == Convert.ToChar(29)) {
+                    if (normalisedCharacters.Length > 0 && normalisedCharacters[0] == Fnc1) {
 #if NET6_0_OR_GREATER
                         normalisedCharacters = normalisedCharacters[1..];
 #else
@@ -625,22 +691,22 @@ public static class Parser {
 
                     if (normalisedCharacters.Length == 1) {
 #if NET7_0_OR_GREATER
-                        if (processResolvedElementDelegate is not null) {
+                        if (delegateProvided) {
                             var element = new ResolvedApplicationIdentifierRef(
                                 new ParserException(string.Empty, 2003, string.Format(System.Globalization.CultureInfo.CurrentCulture, Resources.GS1_Error_002, normalisedCharacters.ToString()), true),
                                 position,
                                 index);
                             ApplyGcpValidationForRef(element);
-                            if (relationshipTest == DataRelationshipTests.All || relationshipTest == DataRelationshipTests.InvalidPairs) {
+                            if (performRelationshipTests) {
                                 ResolvedAiList.Add(element.Identifier, element.Value, position);
                             }
 
                             if (pendingByAi is null) {
-                                processResolvedElementDelegate(in element);
+                                processResolvedElementDelegate!(in element);
                                 continue;
                             }
 
-                            pendingByAi[element.Identifier.ToString().TrimEnd('\0')] = new ResolvedApplicationIdentifier(
+                            pendingByAi[element.Identifier.TrimEnd('\0').ToString()] = new ResolvedApplicationIdentifier(
                                 element.Entity,
                                 element.Identifier,
                                 element.InverseExponent,
@@ -660,7 +726,7 @@ public static class Parser {
                                 position,
                                 index);
                             ApplyGcpValidation(element);
-                            if (relationshipTest == DataRelationshipTests.All || relationshipTest == DataRelationshipTests.InvalidPairs) {
+                            if (performRelationshipTests) {
                                 ResolvedAiList.Add(element.Identifier, element.Value, position);
                             }
 
@@ -673,14 +739,14 @@ public static class Parser {
                     normalisedCharacters = [];
 
 #if NET7_0_OR_GREATER
-                    if (processResolvedElementDelegate is not null) {
+                    if (delegateProvided) {
                         ResolvedApplicationIdentifierRef defaultElement = new (
-                            -1,
+                            defaultEntity,
                             stackalloc char[4],
                             null,
                             null,
                             stackalloc char[ResolvedApplicationIdentifierRef.ValueMaxLength],
-                            false,
+                            defaultIsFixedWidth,
                             stackalloc char[ResolvedApplicationIdentifierRef.DataTitleMaxLength],
                             stackalloc char[ResolvedApplicationIdentifierRef.DescriptionMaxLength],
                             0,
@@ -690,16 +756,16 @@ public static class Parser {
                             position,
                             workingBuffer.ResolveEx(defaultElement, workingBuffer[..2], position));
                         ApplyGcpValidationForRef(element);
-                        if (relationshipTest == DataRelationshipTests.All || relationshipTest == DataRelationshipTests.InvalidPairs) {
+                        if (performRelationshipTests) {
                             ResolvedAiList.Add(element.Identifier, element.Value, position);
                         }
 
                         if (pendingByAi is null) {
-                            processResolvedElementDelegate(in element);
+                            processResolvedElementDelegate!(in element);
                             continue;
                         }
 
-                        pendingByAi[element.Identifier.ToString().TrimEnd('\0')] = new ResolvedApplicationIdentifier(
+                        pendingByAi[element.Identifier.TrimEnd('\0').ToString()] = new ResolvedApplicationIdentifier(
                             element.Entity,
                             element.Identifier,
                             element.InverseExponent,
@@ -718,12 +784,12 @@ public static class Parser {
                             new ParserException(string.Empty, 2005, Resources.GS1_Error_005, true, normalisedCharacters.Length - 1),
                             position,
 #if NET6_0_OR_GREATER
-                            workingBuffer.ToString().Resolve(workingBuffer[..2].ToString(), position, index));
+                            workingBuffer.ToString().Resolve(workingBuffer[..2], position, index));
 #else
-                            workingBuffer.ToString().Resolve(workingBuffer.Slice(0, 2).ToString(), position, index));
+                            workingBuffer.ToString().Resolve(workingBuffer.Slice(0, 2), position, index));
 #endif
                         ApplyGcpValidation(element);
-                        if (relationshipTest == DataRelationshipTests.All || relationshipTest == DataRelationshipTests.InvalidPairs) {
+                        if (performRelationshipTests) {
                             ResolvedAiList.Add(element.Identifier, element.Value, position);
                         }
 
@@ -731,37 +797,37 @@ public static class Parser {
                     }
                 }
             } else {
-                int gsIndex = normalisedCharacters.IndexOf(Convert.ToChar(29));
+                int gsIndex = normalisedCharacters.IndexOf(Fnc1);
                 if (gsIndex < 0) {
                     var workingBuffer = normalisedCharacters;
                     normalisedCharacters = [];
 
 #if NET7_0_OR_GREATER
                     ResolvedApplicationIdentifierRef defaultElement = new (
-                        -1,
+                        defaultEntity,
                         stackalloc char[4],
                         null,
                         null,
                         stackalloc char[ResolvedApplicationIdentifierRef.ValueMaxLength],
-                        false,
+                        defaultIsFixedWidth,
                         stackalloc char[ResolvedApplicationIdentifierRef.DataTitleMaxLength],
                         stackalloc char[ResolvedApplicationIdentifierRef.DescriptionMaxLength],
                         0,
                         index);
                     ResolvedApplicationIdentifierRef.ClearExceptionsForCurrentThread();
-                    if (processResolvedElementDelegate is not null) {
+                    if (delegateProvided) {
                         var element = workingBuffer.ResolveEx(defaultElement, workingBuffer[..2], position);
                         ApplyGcpValidationForRef(element);
-                        if (relationshipTest == DataRelationshipTests.All || relationshipTest == DataRelationshipTests.InvalidPairs) {
+                        if (performRelationshipTests) {
                             ResolvedAiList.Add(element.Identifier, element.Value, position);
                         }
 
                         if (pendingByAi is null) {
-                            processResolvedElementDelegate(in element);
+                            processResolvedElementDelegate!(in element);
                             continue;
                         }
 
-                        pendingByAi[element.Identifier.ToString().TrimEnd('\0')] = new ResolvedApplicationIdentifier(
+                        pendingByAi[element.Identifier.TrimEnd('\0').ToString()] = new ResolvedApplicationIdentifier(
                             element.Entity,
                             element.Identifier,
                             element.InverseExponent,
@@ -778,12 +844,12 @@ public static class Parser {
                     {
                         var element =
 #if NET6_0_OR_GREATER
-                            workingBuffer.ToString().Resolve(workingBuffer[..2].ToString(), position, index);
+                            workingBuffer.ToString().Resolve(workingBuffer[..2], position, index);
 #else
-                            workingBuffer.ToString().Resolve(workingBuffer.Slice(0, 2).ToString(), position, index);
+                            workingBuffer.ToString().Resolve(workingBuffer.Slice(0, 2), position, index);
 #endif
                         ApplyGcpValidation(element);
-                        if (relationshipTest == DataRelationshipTests.All || relationshipTest == DataRelationshipTests.InvalidPairs) {
+                        if (performRelationshipTests) {
                             ResolvedAiList.Add(element.Identifier, element.Value, position);
                         }
 
@@ -805,29 +871,29 @@ public static class Parser {
                     }
 
                     ResolvedApplicationIdentifierRef defaultElement = new (
-                        -1,
+                        defaultEntity,
                         stackalloc char[4],
                         null,
                         null,
                         stackalloc char[ResolvedApplicationIdentifierRef.ValueMaxLength],
-                        false,
+                        defaultIsFixedWidth,
                         stackalloc char[ResolvedApplicationIdentifierRef.DataTitleMaxLength],
                         stackalloc char[ResolvedApplicationIdentifierRef.DescriptionMaxLength],
                         0,
                         index);
-                    if (processResolvedElementDelegate is not null) {
+                    if (delegateProvided) {
                         var element = workingBuffer.ResolveEx(defaultElement, workingBuffer[..2], position);
                         ApplyGcpValidationForRef(element);
-                        if (relationshipTest == DataRelationshipTests.All || relationshipTest == DataRelationshipTests.InvalidPairs) {
+                        if (performRelationshipTests) {
                             ResolvedAiList.Add(element.Identifier, element.Value, position);
                         }
 
                         if (pendingByAi is null) {
-                            processResolvedElementDelegate(in element);
+                            processResolvedElementDelegate!(in element);
                             continue;
                         }
 
-                        pendingByAi[element.Identifier.ToString().TrimEnd('\0')] = new ResolvedApplicationIdentifier(
+                        pendingByAi[element.Identifier.TrimEnd('\0').ToString()] = new ResolvedApplicationIdentifier(
                             element.Entity,
                             element.Identifier,
                             element.InverseExponent,
@@ -843,15 +909,15 @@ public static class Parser {
 #endif
                     {
                         var element =
-#if NET6_0_OR_GREATER
-                            new string(workingBuffer.ToArray())
-                                .Resolve(workingBuffer[.. (workingBuffer.Length >= 2 ? 2 : workingBuffer.Length)].ToString(), position, index);
+#if NET5_0_OR_GREATER
+                            new string(workingBuffer)
+                                .Resolve(workingBuffer[.. (workingBuffer.Length >= 2 ? 2 : workingBuffer.Length)], position, index);
 #else
                             new string(workingBuffer.ToArray())
-                                .Resolve(workingBuffer.Slice(0, workingBuffer.Length >= 2 ? 2 : workingBuffer.Length).ToString(), position, index);
+                                .Resolve(workingBuffer.Slice(0, workingBuffer.Length >= 2 ? 2 : workingBuffer.Length), position, index);
 #endif
                         ApplyGcpValidation(element);
-                        if (relationshipTest == DataRelationshipTests.All || relationshipTest == DataRelationshipTests.InvalidPairs) {
+                        if (performRelationshipTests) {
                             ResolvedAiList.Add(element.Identifier, element.Value, position);
                         }
 
@@ -865,22 +931,22 @@ public static class Parser {
 
                     if (normalisedCharacters.Length == 1) {
 #if NET7_0_OR_GREATER
-                        if (processResolvedElementDelegate is not null) {
+                        if (delegateProvided) {
                             var element = new ResolvedApplicationIdentifierRef(
                                 new ParserException(string.Empty, 2003, string.Format(System.Globalization.CultureInfo.CurrentCulture, Resources.GS1_Error_002, normalisedCharacters.ToString()), true),
                                 position,
                                 index);
                             ApplyGcpValidationForRef(element);
-                            if (relationshipTest == DataRelationshipTests.All || relationshipTest == DataRelationshipTests.InvalidPairs) {
+                            if (performRelationshipTests) {
                                 ResolvedAiList.Add(element.Identifier, element.Value, position);
                             }
 
                             if (pendingByAi is null) {
-                                processResolvedElementDelegate(in element);
+                                processResolvedElementDelegate!(in element);
                                 continue;
                             }
 
-                            pendingByAi[element.Identifier.ToString().TrimEnd('\0')] = new ResolvedApplicationIdentifier(
+                            pendingByAi[element.Identifier.TrimEnd('\0').ToString()] = new ResolvedApplicationIdentifier(
                                 element.Entity,
                                 element.Identifier,
                                 element.InverseExponent,
@@ -900,7 +966,7 @@ public static class Parser {
                                 position,
                                 index);
                             ApplyGcpValidation(element);
-                            if (relationshipTest == DataRelationshipTests.All || relationshipTest == DataRelationshipTests.InvalidPairs) {
+                            if (performRelationshipTests) {
                                 ResolvedAiList.Add(element.Identifier, element.Value, position);
                             }
 
@@ -928,13 +994,15 @@ public static class Parser {
 
             // General rule: same AI appearing more than once must have identical values
             // Compute AIs with differing values using ResolvedAiList.Current
-            var differingAis = new HashSet<string>(StringComparer.Ordinal);
-            var seenValues = new Dictionary<string, string>(StringComparer.Ordinal);
+            HashSet<string>? differingAis = null;
+            Dictionary<string, string>? seenValues = null;
             foreach (var entry in ResolvedAiList.Current) {
+                seenValues ??= new Dictionary<string, string>(StringComparer.Ordinal);
                 if (!seenValues.TryGetValue(entry.Identifier, out var firstVal)) {
                     seenValues[entry.Identifier] = entry.Value;
                 }
                 else if (!string.Equals(firstVal, entry.Value, StringComparison.Ordinal)) {
+                    differingAis ??= new HashSet<string>(StringComparer.Ordinal);
                     differingAis.Add(entry.Identifier);
                 }
             }
@@ -961,8 +1029,8 @@ public static class Parser {
             }
 
             // Emit duplicate-value errors
-            foreach (var ai in differingAis) {
-                var message = string.Format(System.Globalization.CultureInfo.CurrentCulture, Resources.GS1_Error_202, ai);
+            foreach (var ai in differingAis ?? []) {
+                var message = FormatGs1Error202(ai);
                 var ex = new ParserException(string.Empty, 2202, message, true);
                 AttachException(ai, ex);
             }
@@ -972,7 +1040,7 @@ public static class Parser {
                 foreach (var kvp in pendingByAi) {
                     var element = (ResolvedApplicationIdentifier)kvp.Value;
 #if NET7_0_OR_GREATER
-                    if (processResolvedElementDelegate is not null) {
+                    if (delegateProvided) {
                        // Materialize readonly spans into writable buffers using a safe strategy to avoid large stack allocations
                         var idLen = element.Identifier.Length;
                         var valLen = element.Value.Length;
@@ -1015,7 +1083,7 @@ public static class Parser {
                                 resolvedAiRef.AddException(ex);
                             }
 
-                            processResolvedElementDelegate(resolvedAiRef);
+                            processResolvedElementDelegate!(resolvedAiRef);
                         }
                         finally {
                             if (idArray is not null) ArrayPool<char>.Shared.Return(idArray, clearArray: true);
@@ -1061,42 +1129,75 @@ public static class Parser {
             var ai = element.Identifier;
             if (string.IsNullOrEmpty(ai)) return;
             if (GcpDirectAis.Contains(ai)) {
-                if (!ValueStartsWithAny(element.Value.AsSpan(), gcps)) element.AddException(new ParserException(ai, 2101, string.Format(System.Globalization.CultureInfo.CurrentCulture, Resources.GS1_Error_101, ai), true));
+                if (!ValueStartsWithAny(element.Value.AsSpan(), gcps)) element.AddException(new ParserException(ai, 2101, FormatGs1Error101(ai), true));
                 return;
             }
 
             if (GcpWithLeadingDigitAis.Contains(ai)) {
                 var v = element.Value;
-                if (v.Length < 2 || v[0] < '0' || v[0] > '9' || !ValueStartsWithAny(v.AsSpan(1), gcps)) element.AddException(new ParserException(ai, 2101, string.Format(System.Globalization.CultureInfo.CurrentCulture, Resources.GS1_Error_101, ai), true));
+                if (v.Length < 2 || v[0] < '0' || v[0] > '9' || !ValueStartsWithAny(v.AsSpan(1), gcps)) element.AddException(new ParserException(ai, 2101, FormatGs1Error101(ai), true));
                 return;
             }
 
             if (ai == "8003") {
                 var v = element.Value;
-                if (v.Length < 2 || v[0] != '0' || !ValueStartsWithAny(v.AsSpan(1), gcps)) element.AddException(new ParserException(ai, 2101, string.Format(System.Globalization.CultureInfo.CurrentCulture, Resources.GS1_Error_101, ai), true));
+                if (v.Length < 2 || v[0] != '0' || !ValueStartsWithAny(v.AsSpan(1), gcps)) element.AddException(new ParserException(ai, 2101, FormatGs1Error101(ai), true));
             }
         }
 #if NET7_0_OR_GREATER
+        static bool IsGcpDirectAi(ReadOnlySpan<char> ai) {
+            return ai switch {
+                "00" or "253" or "255" or "401" or "402" or "410" or "411" or "412" or "413" or "414" or "415" or "416" or "417" or
+                    "7023" or "8004" or "8010" or "8013" or "8014" or "8017" or "8018" => true,
+                _ => false,
+            };
+        }
+
+        static bool IsGcpWithLeadingDigitAi(ReadOnlySpan<char> ai) {
+            return ai switch {
+                "01" or "02" or "03" or "8006" or "8026" => true,
+                _ => false,
+            };
+        }
+
         void ApplyGcpValidationForRef(scoped in ResolvedApplicationIdentifierRef elementRef) {
             if (gcps is null || gcps.Count == 0) return;
-            var ai = elementRef.Identifier.TrimEnd('\0').ToString();
-            if (string.IsNullOrEmpty(ai)) return;
-            if (GcpDirectAis.Contains(ai)) {
-                if (!ValueStartsWithAny(elementRef.Value, gcps)) elementRef.AddException(new ParserException(ai, 2101, string.Format(System.Globalization.CultureInfo.CurrentCulture, Resources.GS1_Error_101, ai), true));
+            var ai = elementRef.Identifier.TrimEnd('\0');
+            if (ai.IsEmpty) return;
+
+            if (IsGcpDirectAi(ai)) {
+                if (!ValueStartsWithAny(elementRef.Value, gcps)) {
+                    var aiString = ai.ToString();
+                    elementRef.AddException(new ParserException(aiString, 2101, FormatGs1Error101(aiString), true));
+                }
+
                 return;
             }
 
-            if (GcpWithLeadingDigitAis.Contains(ai)) {
+            if (IsGcpWithLeadingDigitAi(ai)) {
                 var v = elementRef.Value.TrimEnd('\0');
-                if (v.Length < 2 || v[0] < '0' || v[0] > '9' || !ValueStartsWithAny(v[1..], gcps)) elementRef.AddException(new ParserException(ai, 2101, string.Format(System.Globalization.CultureInfo.CurrentCulture, Resources.GS1_Error_101, ai), true));
+                if (v.Length < 2 || v[0] < '0' || v[0] > '9' || !ValueStartsWithAny(v[1..], gcps)) {
+                    var aiString = ai.ToString();
+                    elementRef.AddException(new ParserException(aiString, 2101, FormatGs1Error101(aiString), true));
+                }
+
                 return;
             }
 
-            if (ai == "8003") {
+            if (ai is "8003") {
                 var v = elementRef.Value.TrimEnd('\0');
-                if (v.Length < 2 || v[0] != '0' || !ValueStartsWithAny(v[1..], gcps)) elementRef.AddException(new ParserException(ai, 2101, string.Format(System.Globalization.CultureInfo.CurrentCulture, Resources.GS1_Error_101, ai), true));
+                if (v.Length < 2 || v[0] != '0' || !ValueStartsWithAny(v[1..], gcps)) {
+                    var aiString = ai.ToString();
+                    elementRef.AddException(new ParserException(aiString, 2101, FormatGs1Error101(aiString), true));
+                }
             }
         }
 #endif
+        }
+        finally {
+            if (rentedDestination is not null) {
+                ArrayPool<char>.Shared.Return(rentedDestination, clearArray: true);
+            }
+        }
     }
 }

@@ -11,7 +11,7 @@ public class ParserBenchmarks
 {
     private static readonly string[] Fnc1ElementStrings =
     [
-        "01095011015300061731123110ABC123\u001d21SN000111222333",
+        "01095011015300061731123110ABC123\u001d21SN000111222333", // incorrect check digit - should be 3
         "010001234567890510LOT42\u001d1731123121SERIAL-XYZ12",
     ];
 

@@ -37,8 +37,8 @@ internal sealed class InvalidPairs : ReadOnlyDictionary<string, InvalidPairList>
         // AI 01 is omitted from the following rule. The rule for 01 and 01 applies only
         // when different values are provided, and this is already handled elsewhere.
         // The first rule in Figure 4.13.1-1 is redundant - see the third note under 4.13 (2).
-        { "01", new InvalidPairList(["02", "03", "37", "255"]) },
-        { "03", new InvalidPairList(["02", "37"]) },
+        { "01", new InvalidPairList(["01", "02", "03", "37", "255"]) },
+        { "03", new InvalidPairList(["02", "03", "37", "235"]) },
         { "21", new InvalidPairList(["235"]) },
         { "420", new InvalidPairList(["421"]) },
         { "421", new InvalidPairList(["4307"]) },
@@ -78,12 +78,13 @@ internal sealed class InvalidPairs : ReadOnlyDictionary<string, InvalidPairList>
         { "3955", new InvalidPairList(["3920", "3921", "3922", "3923", "3924", "3925", "3926", "3927", "3928", "3929", "3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939", "8005"]) },
         { "4330", new InvalidPairList(["4331"]) },
         { "4332", new InvalidPairList(["4333"]) },
+        { "7240", new InvalidPairList(["03"]) },
         { "7250", new InvalidPairList(["7251"]) },
         { "7256", new InvalidPairList(["7253", "7254", "7255", "7259"]) },
         { "7259", new InvalidPairList(["7253", "7254", "7255", "7256"]) },
-        { "8006", new InvalidPairList(["01", "37"]) },
+        { "8006", new InvalidPairList(["01", "03", "37"]) },
         { "8018", new InvalidPairList(["8017"]) },
-        { "8026", new InvalidPairList(["02", "8006"]) },
+        { "8026", new InvalidPairList(["02", "03", "8006"]) },
     };
 
     /// <summary>
