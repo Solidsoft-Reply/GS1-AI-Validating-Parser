@@ -160,7 +160,7 @@ namespace Solidsoft.Reply.Parsers.Gs1Ai.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Internal product variant.
+        ///   Looks up a localized string similar to Internal product variation.
         /// </summary>
         internal static string ai20 {
             get {
@@ -178,7 +178,7 @@ namespace Solidsoft.Reply.Parsers.Gs1Ai.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Consumer product variant.
+        ///   Looks up a localized string similar to Product variation number.
         /// </summary>
         internal static string ai22 {
             get {
@@ -1888,7 +1888,7 @@ namespace Solidsoft.Reply.Parsers.Gs1Ai.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Extended packaging URL.
+        ///   Looks up a localized string similar to Web-based information URL.
         /// </summary>
         internal static string ai8200 {
             get {

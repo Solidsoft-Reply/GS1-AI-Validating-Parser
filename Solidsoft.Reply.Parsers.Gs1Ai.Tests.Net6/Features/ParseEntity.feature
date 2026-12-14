@@ -1,4 +1,4 @@
-﻿Feature: ParseEntity
+Feature: ParseEntity
 
 Basic tests for each GS1 entity, based on the GS1 General Specifications.
 
@@ -135,14 +135,14 @@ Scenario: Parse USE BY OR EXPIRY
 		And there should be no errors
 
 @N2+N2
-Scenario: Parse VARIANT
+Scenario: Parse IVN
 	Given the input is 2001
 	When the input to submitted to the parser
 	Then the entity should be 20
 	    And the AI should be 20
 		And the value should be 01
-		And the data value should be VARIANT
-		And the description should be Internal product variant
+		And the data value should be IVN
+		And the description should be Internal product variation
 		And the length of the value should be fixed
 		And there should be no errors
 
@@ -159,14 +159,14 @@ Scenario: Parse SERIAL
 		And there should be no errors
 
 @N2+X..20
-Scenario: Parse CPV
+Scenario: Parse PVN
 	Given the input is 22733AC720317439R3624
 	When the input to submitted to the parser
 	Then the entity should be 22
 	    And the AI should be 22
 		And the value should be 733AC720317439R3624
-		And the data value should be CPV
-		And the description should be Consumer product variant
+		And the data value should be PVN
+		And the description should be Product variation number
 		And the length of the value should be variable
 		And there should be no errors
 
@@ -2617,7 +2617,7 @@ Scenario: Parse PRODUCT URL
 	    And the AI should be 8200
 		And the value should be https://acme.com/
 		And the data value should be PRODUCT URL
-		And the description should be Extended packaging URL
+		And the description should be Web-based information URL
 		And the length of the value should be variable
 		And there should be no errors
 

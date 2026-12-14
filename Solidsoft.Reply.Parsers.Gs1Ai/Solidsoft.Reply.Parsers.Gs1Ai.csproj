@@ -19,14 +19,17 @@
 	<PackageTags>gs1;ai;parser;barcode;datamatrix;qr;code-128</PackageTags>
     <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
 	<PackageReleaseNotes>
-		This release contains minor breaking changes as well as new functionality. Please check existing code carefully to ensure that it continues to work as expected after upgrading.
+		This release represents changes made in the 2027 version of GS1 General Specifications.
 
 		The following changes were made in this release.
 
-		1) Update to mandatory association and invalid pairs rules for GS1 AI (03) - see GCSN 25-306.
+		1) Update to mandatory association and invalid pairs rules for GS1 AI (03) - see GCSN WR 25-306.
 
 		2) Added missing invalid pair rule for multiple values of GS1 AI (01).
 
+		3) Amended the data content description for GS1 AI (8200) - see GSCN WR 26-081.
+
+		4) Amended the data content descriptions for GS1 AI (20) and GS1 AI (22) - see GSCN WR 25-223.
 
 	</PackageReleaseNotes>
     <Description>
@@ -68,8 +71,8 @@
 	</ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="8.0.0" PrivateAssets="All" />
-    <PackageReference Include="StyleCop.Analyzers" Version="1.1.118">
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.101" PrivateAssets="All" />
+    <PackageReference Include="StyleCop.Analyzers" Version="1.3.180">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>

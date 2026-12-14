@@ -1,4 +1,4 @@
-﻿// --------------------------------------------------------------------------------------------------------------------
+// --------------------------------------------------------------------------------------------------------------------
 // <copyright file="ElementResolver.cs" company="Solidsoft Reply Ltd">
 // Copyright (c) 2018-2025 Solidsoft Reply Ltd. All rights reserved.
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -688,7 +688,7 @@ internal static class ElementResolver {
             {
                 20,
                 new ElementDescriptors(
-                    "VARIANT",
+                    "IVN",
                     Gs1ApplicationIdentifier.ai20,
 #if NET7_0_OR_GREATER
                     TwoDigitValueRegex(),
@@ -711,7 +711,7 @@ internal static class ElementResolver {
             },
             {
                 22, new ElementDescriptors(
-                    "CPV",
+                    "PVN",
                     Gs1ApplicationIdentifier.ai22,
 #if NET7_0_OR_GREATER
                     CharacterSet8220CharsRegex(),

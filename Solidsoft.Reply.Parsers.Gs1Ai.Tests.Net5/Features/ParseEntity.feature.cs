@@ -729,17 +729,17 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             await this.ScenarioCleanupAsync();
         }
         
-        [global::Xunit.SkippableFactAttribute(DisplayName="Parse VARIANT")]
+        [global::Xunit.SkippableFactAttribute(DisplayName="Parse IVN")]
         [global::Xunit.TraitAttribute("FeatureTitle", "ParseEntity")]
-        [global::Xunit.TraitAttribute("Description", "Parse VARIANT")]
+        [global::Xunit.TraitAttribute("Description", "Parse IVN")]
         [global::Xunit.TraitAttribute("Category", "N2+N2")]
-        public async global::System.Threading.Tasks.Task ParseVARIANT()
+        public async global::System.Threading.Tasks.Task ParseIVN()
         {
             string[] tagsOfScenario = new string[] {
                     "N2+N2"};
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             string pickleIndex = "11";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Parse VARIANT", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Parse IVN", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
 #line 138
@@ -768,10 +768,10 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
   await testRunner.AndAsync("the value should be 01", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 144
-  await testRunner.AndAsync("the data value should be VARIANT", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+  await testRunner.AndAsync("the data value should be IVN", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 145
-  await testRunner.AndAsync("the description should be Internal product variant", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+  await testRunner.AndAsync("the description should be Internal product variation", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 146
   await testRunner.AndAsync("the length of the value should be fixed", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -837,17 +837,17 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             await this.ScenarioCleanupAsync();
         }
         
-        [global::Xunit.SkippableFactAttribute(DisplayName="Parse CPV")]
+        [global::Xunit.SkippableFactAttribute(DisplayName="Parse PVN")]
         [global::Xunit.TraitAttribute("FeatureTitle", "ParseEntity")]
-        [global::Xunit.TraitAttribute("Description", "Parse CPV")]
+        [global::Xunit.TraitAttribute("Description", "Parse PVN")]
         [global::Xunit.TraitAttribute("Category", "N2+X..20")]
-        public async global::System.Threading.Tasks.Task ParseCPV()
+        public async global::System.Threading.Tasks.Task ParsePVN()
         {
             string[] tagsOfScenario = new string[] {
                     "N2+X..20"};
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             string pickleIndex = "13";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Parse CPV", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Parse PVN", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
 #line 162
@@ -876,10 +876,10 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
   await testRunner.AndAsync("the value should be 733AC720317439R3624", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 168
-  await testRunner.AndAsync("the data value should be CPV", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+  await testRunner.AndAsync("the data value should be PVN", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 169
-  await testRunner.AndAsync("the description should be Consumer product variant", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+  await testRunner.AndAsync("the description should be Product variation number", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 170
   await testRunner.AndAsync("the length of the value should be variable", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -11851,7 +11851,7 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
   await testRunner.AndAsync("the data value should be PRODUCT URL", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 2620
-  await testRunner.AndAsync("the description should be Extended packaging URL", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+  await testRunner.AndAsync("the description should be Web-based information URL", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 2621
   await testRunner.AndAsync("the length of the value should be variable", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

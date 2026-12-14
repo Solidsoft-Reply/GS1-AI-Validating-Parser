@@ -1,4 +1,4 @@
-﻿Feature: ElementStrings
+Feature: ElementStrings
 
 A short summary of the feature
 
@@ -25,7 +25,7 @@ Examples: Trade item / logistic unit identification & dates
 	| (15)231231             |     15 | 15 |             231231 | BEST BEFORE or BEST BY | Best before date                                           |
 	| (16)231231             |     16 | 16 |             231231 | SELL BY                | Sell by date                                               |
 	| (17)231231             |     17 | 17 |             231231 | USE BY OR EXPIRY       | Expiration date                                            |
-	| (20)01                 |     20 | 20 |                 01 | VARIANT                | Internal product variant                                   |
+	| (20)01                 |     20 | 20 |                 01 | IVN                | Internal product variation                                   |
 
 Examples: Shipment / location / parties / country
 	| input                  | entity | ai  | value             | data value             | description                                                          |
@@ -96,7 +96,7 @@ Examples: Core variable identifiers
 	| input                    | entity | ai  | value               | data value | description                                                                           |
 	| (10)ABC123D              |     10 |  10 | ABC123D             | BATCH/LOT  | Batch or lot number                                                                   |
 	| (21)7337203174393624     |     21 |  21 |    7337203174393624 | SERIAL     | Serial number                                                                         |
-	| (22)733AC720317439R3624  |     22 |  22 | 733AC720317439R3624 | CPV        | Consumer product variant                                                              |
+	| (22)733AC720317439R3624  |     22 |  22 | 733AC720317439R3624 | PVN        | Product variation number                                                              |
 	| (235)733AC720317439R3624 |    235 | 235 | 733AC720317439R3624 | TPX        | Third Party Controlled, Serialised Extension of Global Trade Item Number (GTIN) (TPX) |
 
 Examples: Product and partner references
@@ -230,7 +230,7 @@ Examples: Telecom / components / digital / URLs
 	| (8043)8944500101234567890                                                                        |   8043 | 8043 |                                                                        8944500101234567890 | PSIM        | Physical SIM                                                            |
 	| (8110)106141416543213500110000310123196000                                                       |   8110 | 8110 |                                                       106141416543213500110000310123196000 | -           | Coupon code identification for use in North America                     |
 	| (8112)106141416543213500110000310123196000                                                       |   8112 | 8112 |                                                       106141416543213500110000310123196000 | -           | Positive offer file coupon code identification for use in North America |
-	| (8200)https://acme.com/                                                                          |   8200 | 8200 | https://acme.com/                                                                          | PRODUCT URL | Extended packaging URL                                                  |
+	| (8200)https://acme.com/                                                                          |   8200 | 8200 | https://acme.com/                                                                          | PRODUCT URL | Web-based information URL                                                  |
 
 Examples: Internal (90-99)
 	| input                                                               | entity | ai | value                                                           | data value | description                                          |

@@ -1,4 +1,4 @@
-﻿// --------------------------------------------------------------------------------------------------------------------
+// --------------------------------------------------------------------------------------------------------------------
 // <copyright file="ApplicationIdentifier.cs" company="Solidsoft Reply Ltd">
 // Copyright (c) 2018-2025 Solidsoft Reply Ltd. All rights reserved.
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -100,7 +100,7 @@ public enum ApplicationIdentifier {
     ExpirationDate = 17,
 
     /// <summary>
-    ///     Internal product variant (VARIANT).
+    ///     Internal product variation (IVN).
     /// </summary>
     /// <remarks>Format: N2+N2</remarks>
     InternalProductVariant = 20,
@@ -112,7 +112,7 @@ public enum ApplicationIdentifier {
     SerialNumber = 21,
 
     /// <summary>
-    ///     Consumer product variant (CPV).
+    ///     Product variation number (PVN). 
     /// </summary>
     /// <remarks>Format: N2+X..20 (FNC1)</remarks>
     ConsumerProductVariant = 22,
@@ -1223,7 +1223,7 @@ public enum ApplicationIdentifier {
     PaperlessCouponCodeIdentificationForUseInNorthAmerica = 8112,
 
     /// <summary>
-    ///     Extended Packaging URL (PRODUCT URL)
+    ///     Web-based information URL (PRODUCT URL)
     /// </summary>
     /// <remarks>Format: N4+X..70 (FNC1)</remarks>
     ExtendedPackagingUrl = 8200,
